@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+  },
+  "routes": [{ "pattern": "andrewmazariegos.dev", "custom_domain": true }],
+  // Pull request previews are served from workers.dev.
+  "workers_dev": true,
+  "preview_urls": true,
+}

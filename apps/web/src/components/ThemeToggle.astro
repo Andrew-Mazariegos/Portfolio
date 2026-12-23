@@ -1,0 +1,83 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+---
+
+{/* Hidden until the script runs, because it does nothing without JavaScript. */}
+<button
+  type="button"
+  id="theme-toggle"
+  aria-label="Dark mode"
+  aria-pressed="false"
+  hidden
+  class:list={[
+    buttonVariants({ variant: "outline", size: "icon" }),
+    "[&[hidden]]:hidden",
+  ]}
+>
+  <svg
+    class="dark:hidden"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+  <svg
+    class="hidden dark:block"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+  </svg>
+</button>
+
+<script>
+  import { resolveTheme, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
+
+  const toggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+
+  // Storage throws when a browser blocks it. The toggle still works for the page.
+  function readSaved() {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function save(theme: Theme) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Nothing to do: the choice lasts until the page is reloaded.
+    }
+  }
+
+  function apply(theme: Theme) {
+    root.classList.toggle("dark", theme === "dark");
+    toggle?.setAttribute("aria-pressed", String(theme === "dark"));
+  }
+
+  if (toggle) {
+    apply(root.classList.contains("dark") ? "dark" : "light");
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const next = root.classList.contains("dark") ? "light" : "dark";
+      apply(next);
+      save(next);
+    });
+    systemDark.addEventListener("change", (event) => {
+      apply(resolveTheme(readSaved(), event.matches));
+    });
+  }
+</script>

@@ -1,0 +1,31 @@
+---
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import { buttonVariants } from "@/components/ui/button";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Andrew Mazariegos"
+  description="The portfolio of Andrew Mazariegos, coming soon."
+>
+  <div class="mx-auto flex min-h-dvh max-w-2xl flex-col px-6 py-6">
+    <header class="flex justify-end">
+      <ThemeToggle />
+    </header>
+    <main class="flex flex-1 flex-col items-start justify-center gap-6 py-12">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+        Andrew Mazariegos
+      </h1>
+      <p class="text-lg text-muted-foreground">
+        My portfolio is on its way. Until then, you can follow the build on
+        GitHub.
+      </p>
+      <a
+        class={buttonVariants()}
+        href="https://github.com/Andrew-Mazariegos/Portfolio"
+      >
+        View the code on GitHub
+      </a>
+    </main>
+  </div>
+</BaseLayout>

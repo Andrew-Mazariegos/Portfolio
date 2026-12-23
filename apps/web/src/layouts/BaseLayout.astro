@@ -1,0 +1,37 @@
+---
+import "@/styles/global.css";
+import { resolveTheme, THEME_STORAGE_KEY } from "@/lib/theme";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Runs before the page paints, so a dark-mode visitor never sees a light flash.
+const themeScript = `(() => {
+  let saved = null;
+  try { saved = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)}); } catch {}
+  const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const theme = (${resolveTheme.toString()})(saved, systemDark);
+  document.documentElement.classList.toggle("dark", theme === "dark");
+})();`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline set:html={themeScript} />
+  </head>
+  <body class="min-h-dvh antialiased">
+    <slot />
+  </body>
+</html>
