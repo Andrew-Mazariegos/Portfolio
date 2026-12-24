@@ -1,0 +1,32 @@
+<!-- One purpose per pull request. Keep it readable in under 30 seconds, and delete sections marked optional if they don't apply. -->
+
+## Why
+
+<!-- The problem or goal, with a link to the issue, plan section or decision record. -->
+
+## What changed
+
+<!-- A few bullets on the main changes, not a list of files. -->
+
+-
+
+**Trade-offs:** <!-- Optional. Why this approach over the obvious alternative. -->
+
+## How it was tested
+
+<!-- What you ran or tried by hand, and the steps to repeat it. -->
+
+-
+
+## Screenshots or output
+
+<!-- Optional. Before and after, on phone and desktop, in light and dark. -->
+
+## Risks and rollout
+
+<!-- Breaking changes, new secrets or settings, what merging deploys, and files that need a closer look. Write "None" if there are none. -->
+
+## Documentation
+
+- [ ] The README still matches the project, or this pull request updates it.
+- [ ] Any big choice made here has a record in `docs/decisions/`.

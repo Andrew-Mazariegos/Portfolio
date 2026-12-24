@@ -29,4 +29,7 @@ The site opens at `http://localhost:4321`.
 ```
 apps/web/          The site
 docs/decisions/    Why the big choices were made
+docs/commit-guidelines.md
+                   How to name branches and write commits
+.github/           Pull request template
 ```
