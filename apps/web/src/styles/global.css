@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+/* Each color is light-dark(light, dark). The browser picks one from color-scheme. */
+@theme {
+  --color-background: light-dark(var(--color-white), var(--color-neutral-950));
+  --color-foreground: light-dark(
+    var(--color-neutral-900),
+    var(--color-neutral-50)
+  );
+  --color-muted: light-dark(var(--color-neutral-600), var(--color-neutral-400));
+  --color-hover: light-dark(var(--color-neutral-700), var(--color-neutral-300));
+  --color-border: var(--color-neutral-500);
+}
+
+/* Follows the system setting until the visitor picks a theme. */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,52 @@
+{/* Hidden until the script runs, because it does nothing without JavaScript. */}
+<button
+  type="button"
+  id="theme-toggle"
+  aria-label="Dark mode"
+  aria-pressed="false"
+  hidden
+  class="border-border hover:border-foreground focus-visible:outline-foreground inline-flex size-11 cursor-pointer items-center justify-center rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2"
+>
+  <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+    <circle
+      cx="12"
+      cy="12"
+      r="9"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    ></circle>
+    <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function isDark() {
+    const chosen = root.dataset["theme"];
+    return chosen ? chosen === "dark" : systemDark.matches;
+  }
+
+  function showState() {
+    toggle?.setAttribute("aria-pressed", String(isDark()));
+  }
+
+  if (toggle) {
+    showState();
+    toggle.hidden = false;
+    systemDark.addEventListener("change", showState);
+    toggle.addEventListener("click", () => {
+      const theme = isDark() ? "light" : "dark";
+      root.dataset["theme"] = theme;
+      showState();
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {
+        // Storage is blocked, so the choice lasts until the page is reloaded.
+      }
+    });
+  }
+</script>
