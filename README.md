@@ -31,6 +31,8 @@ Merging to `main` builds and deploys the site.
 
 Deploys need two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Without them, the deploy step is skipped.
 
+Each pull request gets its own preview, linked from the pull request page. Previews are public, and pull requests from forks and Dependabot don't get one.
+
 ## Layout
 
 ```
@@ -38,5 +40,5 @@ apps/web/          The site
 docs/decisions/    Why the big choices were made
 docs/commit-guidelines.md
                    How to name branches and write commits
-.github/           Deploys and the pull request template
+.github/           Deploys, previews and the pull request template
 ```
