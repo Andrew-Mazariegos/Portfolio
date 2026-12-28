@@ -5,6 +5,7 @@ The source of [andrewmazariegos.dev](https://andrewmazariegos.dev), the personal
 ## Stack
 
 - [Astro](https://astro.build) with TypeScript ([why Astro](docs/decisions/0001-astro-for-the-frontend.md))
+- [Tailwind CSS](https://tailwindcss.com) for styling
 - Cloudflare Workers for hosting ([why Cloudflare](docs/decisions/0002-cloudflare-workers-for-hosting.md))
 
 ## Run it locally
