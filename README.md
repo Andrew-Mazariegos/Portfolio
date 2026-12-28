@@ -20,10 +20,12 @@ The site opens at `http://localhost:4321`.
 
 ## Commands
 
-| Command      | What it does                         |
-| ------------ | ------------------------------------ |
-| `pnpm dev`   | Starts the site with live reload     |
-| `pnpm build` | Builds the site into `apps/web/dist` |
+| Command       | What it does                                             |
+| ------------- | -------------------------------------------------------- |
+| `pnpm dev`    | Starts the site with live reload                         |
+| `pnpm build`  | Builds the site into `apps/web/dist`                     |
+| `pnpm check`  | Runs the lint, format, link and type checks, then builds |
+| `pnpm format` | Formats every file                                       |
 
 ## Deploys
 

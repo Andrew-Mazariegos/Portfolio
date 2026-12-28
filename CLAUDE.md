@@ -4,6 +4,7 @@
 - Keep each pull request to one purpose: one feature, one fix or one chore. Split bigger work into a series of small pull requests, and fill in every section of `.github/PULL_REQUEST_TEMPLATE.md` that applies.
 - Add only what the current pull request needs. Leave settings, dependencies, folders and ignore rules for later work to the pull request that uses them.
 - Before creating a branch and before every commit, read `docs/commit-guidelines.md` and follow it. Pull request titles use the commit format.
+- Run `pnpm check` before opening a pull request.
 - Documentation ships in the same pull request as the change it describes.
   - Update `README.md` when a command, tool, page or content step changes.
   - Add a record in `docs/decisions/` when a big choice is made or reversed. Don't rewrite an accepted record; add a new one that supersedes it.

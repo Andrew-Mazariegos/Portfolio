@@ -16,7 +16,7 @@
 
 <!-- What you ran or tried by hand, and the steps to repeat it. -->
 
--
+- [ ] `pnpm check` passes
 
 ## Screenshots or output
 
