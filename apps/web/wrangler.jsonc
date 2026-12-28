@@ -6,4 +6,7 @@
     "directory": "./dist",
   },
   "routes": [{ "pattern": "andrewmazariegos.dev", "custom_domain": true }],
+  // Pull request previews get their own workers.dev address.
+  "preview_urls": true,
+  "previews": {},
 }

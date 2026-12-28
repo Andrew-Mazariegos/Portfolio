@@ -21,4 +21,5 @@ Serve the files as Cloudflare Workers static assets on the free plan. GitHub Act
 
 - Requests for static files are [free and unlimited](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
 - The free plan allows [20,000 files of up to 25 MB each](https://developers.cloudflare.com/workers/platform/limits/). Videos need another home.
+- Previews are public at a `workers.dev` address. The Cloudflare feature behind them is in beta.
 - The domain and its DNS are at Cloudflare too. The site itself can move to any static host.
