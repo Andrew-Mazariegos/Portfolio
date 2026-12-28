@@ -6,6 +6,7 @@ The source of [andrewmazariegos.dev](https://andrewmazariegos.dev), the personal
 
 - [Astro](https://astro.build) with TypeScript ([why Astro](docs/decisions/0001-astro-for-the-frontend.md))
 - [Tailwind CSS](https://tailwindcss.com) for styling
+- [Playwright](https://playwright.dev) and [axe](https://github.com/dequelabs/axe-core) for browser and accessibility tests
 - Cloudflare Workers for hosting ([why Cloudflare](docs/decisions/0002-cloudflare-workers-for-hosting.md))
 
 ## Run it locally
@@ -17,16 +18,17 @@ pnpm install
 pnpm dev
 ```
 
-The site opens at `http://localhost:4321`.
+The site opens at `http://localhost:4321`. The tests also need Google Chrome installed.
 
 ## Commands
 
-| Command       | What it does                                             |
-| ------------- | -------------------------------------------------------- |
-| `pnpm dev`    | Starts the site with live reload                         |
-| `pnpm build`  | Builds the site into `apps/web/dist`                     |
-| `pnpm check`  | Runs the lint, format, link and type checks, then builds |
-| `pnpm format` | Formats every file                                       |
+| Command       | What it does                                                       |
+| ------------- | ------------------------------------------------------------------ |
+| `pnpm dev`    | Starts the site with live reload                                   |
+| `pnpm build`  | Builds the site into `apps/web/dist`                               |
+| `pnpm test`   | Builds the site and tests it in Chrome, at desktop and phone sizes |
+| `pnpm check`  | Runs the lint, format, link and type checks, then `pnpm test`      |
+| `pnpm format` | Formats every file                                                 |
 
 ## Deploys
 
