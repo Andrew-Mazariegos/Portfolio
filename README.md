@@ -34,7 +34,7 @@ The site opens at `http://localhost:4321`. The tests also need Google Chrome ins
 
 Merging to `main` builds and deploys the site.
 
-Security headers are set in `apps/web/public/_headers`. They block scripts, styles, fonts and images from other sites until they are allowed there.
+Security headers are set in `apps/web/public/_headers`. They block scripts, styles, fonts and images from other sites until they are allowed there. Cloudflare Web Analytics is allowed, and Cloudflare adds its script on the live site only.
 
 Deploys need two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Without them, the deploy step is skipped.
 

@@ -4,7 +4,7 @@ test("sends the security headers", async ({ request }) => {
   const response = await request.get("/");
   expect(response.headers()).toMatchObject({
     "content-security-policy":
-      "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
+      "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
     "permissions-policy": "camera=(), geolocation=(), microphone=()",
     "x-content-type-options": "nosniff",
   });
