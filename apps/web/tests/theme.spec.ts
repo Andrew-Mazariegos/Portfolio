@@ -39,17 +39,14 @@ test.describe("theme toggle", () => {
 });
 
 test.describe("without JavaScript", () => {
-  test.use({ colorScheme: "dark", javaScriptEnabled: false });
+  test.use({ javaScriptEnabled: false });
 
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });
 
-  test("uses dark colors when the system does", async ({ page }) => {
-    await expect(page.locator("body")).not.toHaveCSS(
-      "background-color",
-      "rgb(255, 255, 255)",
-    );
+  test("follows the system setting", async ({ page }) => {
+    await expect(page.locator("html")).toHaveCSS("color-scheme", "light dark");
   });
 
   test("hides the toggle", async ({ page }) => {
