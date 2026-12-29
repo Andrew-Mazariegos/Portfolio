@@ -10,11 +10,14 @@ test("sends the security headers", async ({ request }) => {
   });
 });
 
-test("loads without breaking the content security policy", async ({ page }) => {
-  const messages: string[] = [];
-  page.on("console", (message) => {
-    messages.push(message.text());
+test("has nothing blocked by the content security policy", async ({ page }) => {
+  await page.addInitScript(() => {
+    const blocked: string[] = [];
+    Object.assign(window, { blocked });
+    document.addEventListener("securitypolicyviolation", (event) => {
+      blocked.push(`${event.effectiveDirective}: ${event.blockedURI}`);
+    });
   });
   await page.goto("/");
-  expect(messages).toEqual([]);
+  expect(await page.evaluate("blocked")).toEqual([]);
 });
