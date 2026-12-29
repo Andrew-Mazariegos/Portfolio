@@ -1,0 +1,51 @@
+{/* Hidden until the script runs, because it does nothing without JavaScript. */}
+<button
+  type="button"
+  id="look-toggle"
+  aria-pressed="false"
+  hidden
+  class="group border-border accessible:border accessible:rounded-md hover:border-foreground focus-visible:outline-accent inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border-2 px-3 leading-tight font-bold underline-offset-4 hover:underline focus-visible:outline-4 focus-visible:outline-offset-3"
+>
+  <span
+    class="border-foreground group-aria-pressed:bg-foreground group-aria-pressed:text-background grid size-5 shrink-0 place-items-center border-2"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 20 20" class="hidden size-4 group-aria-pressed:block">
+      <path
+        d="m3 10.5 5 5L17.5 5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3.6"
+      ></path>
+    </svg>
+  </span>
+  Accessible look
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>("#look-toggle");
+
+  function isAccessible() {
+    return root.dataset["look"] === "accessible";
+  }
+
+  function showState() {
+    toggle?.setAttribute("aria-pressed", String(isAccessible()));
+  }
+
+  if (toggle) {
+    showState();
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const look = isAccessible() ? "expressive" : "accessible";
+      root.dataset["look"] = look;
+      showState();
+      try {
+        localStorage.setItem("look", look);
+      } catch {
+        // Storage is blocked, so the choice lasts until the page is reloaded.
+      }
+    });
+  }
+</script>
