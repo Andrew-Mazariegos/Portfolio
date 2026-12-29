@@ -6,14 +6,12 @@
 @theme {
   --font-sans: "Atkinson Hyperlegible", Verdana, sans-serif;
 
-  --color-background: light-dark(var(--color-white), var(--color-neutral-950));
-  --color-foreground: light-dark(
-    var(--color-neutral-900),
-    var(--color-neutral-50)
-  );
-  --color-muted: light-dark(var(--color-neutral-600), var(--color-neutral-400));
-  --color-hover: light-dark(var(--color-neutral-700), var(--color-neutral-300));
-  --color-border: var(--color-neutral-500);
+  --color-background: light-dark(#ffffff, #0d1819);
+  --color-foreground: light-dark(#0b2528, #ffffff);
+  --color-muted: light-dark(#3a5254, #dbe5e5);
+  --color-accent: light-dark(#0c5553, #ffbda3);
+  --color-accent-foreground: light-dark(#ffffff, #061d20);
+  --color-border: light-dark(#4f7372, #8caba9);
 }
 
 /* Follows the system setting until the visitor picks a theme. */
