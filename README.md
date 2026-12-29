@@ -6,6 +6,8 @@ The source of [andrewmazariegos.dev](https://andrewmazariegos.dev), the personal
 
 - [Astro](https://astro.build) with TypeScript ([why Astro](docs/decisions/0001-astro-for-the-frontend.md))
 - [Tailwind CSS](https://tailwindcss.com) for styling
+- [Claude Design](https://claude.com/product/design) for the mockups the site is built from
+- [Claude Code](https://claude.com/product/claude-code) for AI-assisted development
 - [Playwright](https://playwright.dev) and [axe](https://github.com/dequelabs/axe-core) for browser and accessibility tests
 - Cloudflare Workers for hosting ([why Cloudflare](docs/decisions/0002-cloudflare-workers-for-hosting.md))
 
