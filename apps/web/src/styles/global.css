@@ -5,7 +5,7 @@
 @import "@fontsource/barlow/latin-700.css";
 @import "@fontsource/barlow-condensed/latin-800.css";
 
-/* Styles for the accessible look only, such as accessible:border. */
+/* Styles for the accessible look only, such as accessible:hover:bg-background. */
 @custom-variant accessible (&:where([data-look="accessible"] *));
 
 /*
@@ -20,8 +20,11 @@
   --color-foreground: light-dark(#0b2528, #e6f6f4);
   --color-muted: light-dark(#3a5254, #9cc4c1);
   --color-accent: light-dark(#b93a1c, #ffa684);
-  --color-accent-foreground: light-dark(#fffaf3, #081e20);
-  --color-border: light-dark(#0b2528, #e6f6f4);
+  --color-accent-foreground: var(--color-background);
+  --color-border: var(--color-foreground);
+
+  --button-outlined-border: 2px;
+  --button-outlined-radius: 4px;
 }
 
 :root[data-look="accessible"] {
@@ -34,6 +37,25 @@
   --color-accent: light-dark(#0c5553, #ffbda3);
   --color-accent-foreground: light-dark(#ffffff, #061d20);
   --color-border: light-dark(#4f7372, #8caba9);
+
+  --button-outlined-border: 1px;
+  --button-outlined-radius: 6px;
+}
+
+/* The outline, hover and focus styles that the header buttons share. */
+@utility button-outlined {
+  cursor: pointer;
+  border: var(--button-outlined-border) solid var(--color-border);
+  border-radius: var(--button-outlined-radius);
+
+  @variant hover {
+    border-color: var(--color-foreground);
+  }
+
+  @variant focus-visible {
+    outline: 4px solid var(--color-accent);
+    outline-offset: 3px;
+  }
 }
 
 /* Follows the system setting until the visitor picks a theme. */
