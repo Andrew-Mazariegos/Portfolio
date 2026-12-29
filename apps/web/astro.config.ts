@@ -5,5 +5,7 @@ export default defineConfig({
   site: "https://andrewmazariegos.dev",
   vite: {
     plugins: [tailwindcss()],
+    // Keeps scripts and styles in files, because public/_headers blocks inline ones.
+    build: { assetsInlineLimit: 0 },
   },
 });

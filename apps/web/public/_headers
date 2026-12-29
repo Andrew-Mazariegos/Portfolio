@@ -1,0 +1,6 @@
+# Cloudflare adds these to every page. Scripts, styles, fonts and images from other
+# sites are blocked unless Content-Security-Policy allows them.
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+  X-Content-Type-Options: nosniff

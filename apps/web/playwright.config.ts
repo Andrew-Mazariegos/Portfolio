@@ -15,9 +15,8 @@ export default defineConfig({
     { name: "phone", use: devices["Pixel 7"] },
   ],
   webServer: {
-    // Stops Astro moving the server to the background when an AI agent runs this.
-    env: { ASTRO_PREVIEW_BACKGROUND: "0" },
-    command: `pnpm build && pnpm preview --port ${port}`,
+    // Cloudflare's local server, because Astro's doesn't apply public/_headers.
+    command: `pnpm build && pnpm exec wrangler dev --port ${port}`,
     url,
   },
 });
