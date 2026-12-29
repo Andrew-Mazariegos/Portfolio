@@ -36,7 +36,7 @@ Merging to `main` builds and deploys the site.
 
 Deploys need two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Without them, the deploy step is skipped.
 
-GitHub runs `pnpm check` on each pull request. If it passes, the pull request gets its own preview, linked from its page. Previews are public, and pull requests from forks and Dependabot don't get one.
+GitHub runs `pnpm check` on each pull request. If it passes, the pull request gets its own preview, linked from its page. The preview is deleted when the pull request is merged or closed. Previews are public, and pull requests from forks and Dependabot don't get one.
 
 ## Layout
 
