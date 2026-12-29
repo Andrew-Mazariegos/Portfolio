@@ -1,10 +1,32 @@
 @import "tailwindcss";
 @import "@fontsource/atkinson-hyperlegible/latin-400.css";
 @import "@fontsource/atkinson-hyperlegible/latin-700.css";
+@import "@fontsource/barlow/latin-400.css";
+@import "@fontsource/barlow/latin-700.css";
+@import "@fontsource/barlow-condensed/latin-800.css";
 
-/* Each color is light-dark(light, dark). The browser picks one from color-scheme. */
+/* Styles for the accessible look only, such as accessible:border. */
+@custom-variant accessible (&:where([data-look="accessible"] *));
+
+/*
+ * The expressive look, which visitors see first.
+ * Each color is light-dark(light, dark). The browser picks one from color-scheme.
+ */
 @theme {
+  --font-sans: "Barlow", Arial, sans-serif;
+  --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  --color-background: light-dark(#fffaf3, #081e20);
+  --color-foreground: light-dark(#0b2528, #e6f6f4);
+  --color-muted: light-dark(#3a5254, #9cc4c1);
+  --color-accent: light-dark(#b93a1c, #ffa684);
+  --color-accent-foreground: light-dark(#fffaf3, #081e20);
+  --color-border: light-dark(#0b2528, #e6f6f4);
+}
+
+:root[data-look="accessible"] {
   --font-sans: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --font-heading: var(--font-sans);
 
   --color-background: light-dark(#ffffff, #0d1819);
   --color-foreground: light-dark(#0b2528, #ffffff);
