@@ -1,7 +1,11 @@
 @import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/latin-400.css";
+@import "@fontsource/atkinson-hyperlegible/latin-700.css";
 
 /* Each color is light-dark(light, dark). The browser picks one from color-scheme. */
 @theme {
+  --font-sans: "Atkinson Hyperlegible", Verdana, sans-serif;
+
   --color-background: light-dark(var(--color-white), var(--color-neutral-950));
   --color-foreground: light-dark(
     var(--color-neutral-900),
