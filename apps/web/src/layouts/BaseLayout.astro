@@ -20,17 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script is:inline>
-      // Runs before the page appears, so a saved theme doesn't flash the wrong colors.
-      try {
-        const theme = localStorage.getItem("theme");
-        if (theme === "light" || theme === "dark") {
-          document.documentElement.dataset.theme = theme;
-        }
-      } catch {
-        // Storage is blocked, so the page follows the system setting.
-      }
-    </script>
+    <script is:inline src="/theme.js"></script>
   </head>
   <body class="bg-background text-foreground flex min-h-dvh flex-col antialiased">
     <header class="flex justify-end p-6">
