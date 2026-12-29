@@ -45,5 +45,6 @@ apps/web/          The site
 docs/decisions/    Why the big choices were made
 docs/commit-guidelines.md
                    How to name branches and write commits
-.github/           Checks, deploys, previews and the pull request template
+.github/           Checks, deploys, previews, weekly dependency updates and the
+                   pull request template
 ```
