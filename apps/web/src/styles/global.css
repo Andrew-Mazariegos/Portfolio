@@ -50,6 +50,19 @@
   }
 }
 
+/* The space at each side of the page. */
+@utility page-gutter {
+  padding-inline: 1rem;
+
+  @variant sm {
+    padding-inline: 2rem;
+  }
+
+  @variant lg {
+    padding-inline: 3rem;
+  }
+}
+
 /* The outline and hover styles that the header buttons share. */
 @utility button-outlined {
   cursor: pointer;
