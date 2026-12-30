@@ -14,6 +14,30 @@ test("shows the copyright line in the footer", async ({ page }) => {
   );
 });
 
+test("keeps the footer at the bottom of a tall window", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1400 });
+  await page.goto("/");
+  const footerBottom = await page
+    .getByRole("contentinfo")
+    .evaluate((footer) => footer.getBoundingClientRect().bottom);
+  expect(footerBottom).toBeCloseTo(1400);
+});
+
+test("continues the footer color past the end of the page", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const footerColor = await page
+    .getByRole("contentinfo")
+    .evaluate((footer) => getComputedStyle(footer).backgroundColor);
+  await expect(page.locator("html")).toHaveCSS("background-color", footerColor);
+  // Safari puts the body's color on top, so the body has to stay transparent.
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+});
+
 for (const look of ["expressive", "accessible"]) {
   test.describe(`skip link in the ${look} look`, () => {
     test.beforeEach(async ({ page }) => {

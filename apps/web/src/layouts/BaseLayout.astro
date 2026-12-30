@@ -13,7 +13,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="bg-footer">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,18 +23,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline src="/theme.js"></script>
   </head>
-  <body class="bg-background text-foreground flex min-h-dvh flex-col antialiased">
-    {/* In the expressive look, the skip link pushes the page down while it has keyboard focus. */}
-    <div class="bg-foreground">
+  <body class="text-foreground flex min-h-dvh flex-col antialiased">
+    {/* The page color is on the header and main because Safari would show the color of the body past the end of the page. */}
+    {/* Scrolls away as normal. Being sticky is what makes Safari use the color at the top of the page behind the status bar. */}
+    <div class="bg-foreground sticky -top-full z-10">
+      {/* In the expressive look, the skip link pushes the page down while it has keyboard focus. */}
       <a
         href="#main"
-        class="page-gutter bg-foreground text-background focus-visible:outline-background accessible:static absolute -top-full left-0 z-10 inline-flex min-h-11 items-center underline underline-offset-4 focus:static focus-visible:-outline-offset-5"
+        class="page-gutter text-background focus-visible:outline-background accessible:static absolute -top-full left-0 inline-flex min-h-11 items-center underline underline-offset-4 focus:static focus-visible:-outline-offset-5"
       >
         Skip to main content
       </a>
+      <Header />
     </div>
-    <Header />
-    <main id="main" class="flex flex-1 flex-col">
+    <main id="main" class="bg-background flex flex-1 flex-col">
       <slot />
     </main>
     <Footer />
