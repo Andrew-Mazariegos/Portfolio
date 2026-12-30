@@ -1,6 +1,6 @@
 ---
-import LookToggle from "@/components/LookToggle.astro";
-import ThemeToggle from "@/components/ThemeToggle.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
 import "@/styles/global.css";
 
 interface Props {
@@ -24,10 +24,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script is:inline src="/theme.js"></script>
   </head>
   <body class="bg-background text-foreground flex min-h-dvh flex-col antialiased">
-    <header class="flex flex-wrap justify-end gap-2.5 p-6">
-      <LookToggle />
-      <ThemeToggle />
-    </header>
-    <slot />
+    {/* In the expressive look, the skip link pushes the page down while it has keyboard focus. */}
+    <div class="bg-foreground">
+      <a
+        href="#main"
+        class="page-gutter bg-foreground text-background focus-visible:outline-background accessible:static absolute -top-full left-0 z-10 inline-flex min-h-11 items-center underline underline-offset-4 focus:static focus-visible:-outline-offset-5"
+      >
+        Skip to main content
+      </a>
+    </div>
+    <Header />
+    <main id="main" class="flex flex-1 flex-col">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
