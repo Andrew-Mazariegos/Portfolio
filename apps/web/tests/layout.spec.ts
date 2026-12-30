@@ -36,6 +36,20 @@ for (const look of ["expressive", "accessible"]) {
   });
 }
 
+test("shows the skip link above the header in the expressive look", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const headerTop = await page
+    .getByRole("banner")
+    .evaluate((header) => header.getBoundingClientRect().top);
+  const linkBottom = await page
+    .getByRole("link", { name: "Skip to main content" })
+    .evaluate((link) => link.getBoundingClientRect().bottom);
+  expect(linkBottom).toBeCloseTo(headerTop);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

@@ -24,11 +24,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script is:inline src="/theme.js"></script>
   </head>
   <body class="bg-background text-foreground flex min-h-dvh flex-col antialiased">
-    {/* Out of sight in the expressive look until it has keyboard focus. */}
+    {/* In the expressive look, the skip link pushes the page down while it has keyboard focus. */}
     <div class="bg-foreground">
       <a
         href="#main"
-        class="page-gutter bg-foreground text-background focus-visible:outline-background accessible:static absolute -top-full left-0 z-10 inline-flex min-h-11 items-center underline underline-offset-4 focus:top-0 focus-visible:-outline-offset-5"
+        class="page-gutter bg-foreground text-background focus-visible:outline-background accessible:static absolute -top-full left-0 z-10 inline-flex min-h-11 items-center underline underline-offset-4 focus:static focus-visible:-outline-offset-5"
       >
         Skip to main content
       </a>
