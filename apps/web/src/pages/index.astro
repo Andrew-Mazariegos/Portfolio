@@ -7,16 +7,17 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
   title="Andrew Mazariegos"
   description="The portfolio of Andrew Mazariegos, coming soon."
 >
-  <div class="mx-auto flex w-full max-w-2xl flex-1 flex-col items-start justify-center gap-6 px-6 py-12">
-    <h1 class="text-4xl font-heading font-extrabold tracking-tight sm:text-5xl">
-      Andrew Mazariegos
-    </h1>
-    <p class="text-lg text-muted">
-      My portfolio is on its way. Until then, you can follow the build on
-      GitHub.
-    </p>
-    <ButtonLink href="https://github.com/Andrew-Mazariegos/Portfolio">
-      View the code on GitHub
-    </ButtonLink>
-  </div>
+  <section class="page-gutter mx-auto w-full py-12 accessible:max-w-6xl expressive:my-auto">
+    <div class="max-w-lg expressive:-rotate-1 expressive:border-3 expressive:p-5 expressive:shadow-card">
+      <h1 class="font-heading text-5xl font-extrabold text-balance wrap-anywhere sm:text-8xl accessible:text-4xl accessible:sm:text-5xl">
+        Andrew Mazariegos
+      </h1>
+      <p class="mt-4 mb-6 text-xl">
+        Software engineer. More about my work is coming soon.
+      </p>
+      <ButtonLink href="https://github.com/Andrew-Mazariegos/Portfolio">
+        View the code on GitHub
+      </ButtonLink>
+    </div>
+  </section>
 </BaseLayout>

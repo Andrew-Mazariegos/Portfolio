@@ -8,6 +8,9 @@
 /* Styles for the accessible look only, such as accessible:hover:bg-background. */
 @custom-variant accessible (&:where([data-look="accessible"] *));
 
+/* Styles for the expressive look only, such as expressive:border-3. */
+@custom-variant expressive (&:where(:root:not([data-look="accessible"]) *));
+
 /*
  * The expressive look, which visitors see first.
  * Each color is light-dark(light, dark). The browser picks one from color-scheme.
@@ -24,6 +27,8 @@
   --color-border: var(--color-foreground);
   --color-footer: light-dark(#0b2f33, #061d20);
   --color-footer-foreground: #ffffff;
+
+  --shadow-card: 10px 10px 0 light-dark(#0d4b4a, #0a3736);
 
   --button-outlined-border: 2px;
   --button-outlined-radius: 4px;
