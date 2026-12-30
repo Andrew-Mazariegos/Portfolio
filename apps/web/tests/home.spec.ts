@@ -1,15 +1,20 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const colorScheme of ["light", "dark"] as const) {
-  test(`has no accessibility violations in ${colorScheme} mode`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({ colorScheme });
-    await page.goto("/");
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations).toEqual([]);
-  });
+for (const look of ["expressive", "accessible"]) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`has no accessibility violations in the ${look} look in ${colorScheme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.addInitScript((saved) => {
+        localStorage.setItem("look", saved);
+      }, look);
+      await page.goto("/");
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations).toEqual([]);
+    });
+  }
 }
 
 test("fits the screen without sideways scrolling", async ({ page }) => {
