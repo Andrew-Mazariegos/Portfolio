@@ -9,7 +9,7 @@ test("links the name in the header to the home page", async ({ page }) => {
 
 test("shows the copyright line in the footer", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("contentinfo")).toHaveText(
+  await expect(page.getByRole("contentinfo")).toContainText(
     "© 2026 Andrew Mazariegos",
   );
 });
@@ -76,6 +76,19 @@ test("shows the skip link above the header in the expressive look", async ({
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+
+  for (const [name, href] of [
+    ["hello@andrewmazariegos.dev", "mailto:hello@andrewmazariegos.dev"],
+    ["GitHub", "https://github.com/Andrew-Mazariegos"],
+    ["LinkedIn", "https://www.linkedin.com/in/andrew-mazariegos/"],
+  ] as const) {
+    test(`links to ${name} in the footer`, async ({ page }) => {
+      await page.goto("/");
+      await expect(
+        page.getByRole("contentinfo").getByRole("link", { name, exact: true }),
+      ).toHaveAttribute("href", href);
+    });
+  }
 
   test("skips past the header", async ({ page }) => {
     await page.goto("/");
