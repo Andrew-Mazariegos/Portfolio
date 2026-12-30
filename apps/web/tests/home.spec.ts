@@ -17,6 +17,19 @@ for (const look of ["expressive", "accessible"]) {
   }
 }
 
+test("gives screen readers only the introduction, not the artwork", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("main")).toMatchAriaSnapshot(`
+    - main:
+      - /children: equal
+      - heading "Andrew Mazariegos" [level=1]
+      - paragraph
+      - link "View the code on GitHub"
+  `);
+});
+
 test("fits the screen without sideways scrolling", async ({ page }) => {
   await page.goto("/");
   // Not window.innerWidth, which grows on phones when the content is too wide.
