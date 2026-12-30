@@ -22,6 +22,8 @@
   --color-accent: light-dark(#b93a1c, #ffa684);
   --color-accent-foreground: var(--color-background);
   --color-border: var(--color-foreground);
+  --color-footer: light-dark(#0b2f33, #061d20);
+  --color-footer-foreground: #ffffff;
 
   --button-outlined-border: 2px;
   --button-outlined-radius: 4px;
@@ -37,6 +39,8 @@
   --color-accent: light-dark(#0c5553, #ffbda3);
   --color-accent-foreground: light-dark(#ffffff, #061d20);
   --color-border: light-dark(#4f7372, #8caba9);
+  --color-footer: light-dark(#e2f3f0, #1a2d2e);
+  --color-footer-foreground: var(--color-foreground);
 
   --button-outlined-border: 1px;
   --button-outlined-radius: 6px;

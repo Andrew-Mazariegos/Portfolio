@@ -7,6 +7,13 @@ test("links the name in the header to the home page", async ({ page }) => {
   ).toHaveAttribute("href", "/");
 });
 
+test("shows the copyright line in the footer", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("contentinfo")).toHaveText(
+    "© 2026 Andrew Mazariegos",
+  );
+});
+
 for (const look of ["expressive", "accessible"]) {
   test.describe(`skip link in the ${look} look`, () => {
     test.beforeEach(async ({ page }) => {
