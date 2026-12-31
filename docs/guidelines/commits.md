@@ -25,7 +25,7 @@ Why the change was needed, if it isn't obvious.
 
 ## Scope
 
-Optional. Use the area of the site, such as `career`, `movies`, `photography`, `bouldering`, `theme` or `deps`.
+Add one when a single area is clearly the subject, and leave it out otherwise. Use an area of the site, such as `career`, `photography`, `footer` or `theme`, or of the repository, such as `readme`, `guidelines` or `deps`.
 
 ## Rules
 
