@@ -1,0 +1,22 @@
+---
+import { pages } from "@/data/pages";
+---
+
+<nav
+  id="main-menu"
+  aria-label="Main"
+  class="flex-1 basis-full max-sm:hidden max-sm:peer-aria-expanded:block sm:basis-70 noscript:block"
+>
+  <ul class="flex flex-wrap gap-x-6 gap-y-1 max-sm:flex-col max-sm:gap-0 max-sm:divide-y">
+    {pages.map(({ label, href }) => (
+      <li>
+        <a
+          href={href}
+          class="font-heading flex min-h-11 items-center text-xl max-sm:min-h-14 font-extrabold underline-offset-4 hover:underline accessible:text-lg accessible:font-bold accessible:underline accessible:hover:decoration-3"
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
