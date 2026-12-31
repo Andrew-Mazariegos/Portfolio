@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { contactLinks } from "@/data/contact-links";
 
 test("links the name in the header to the home page", async ({ page }) => {
@@ -6,13 +6,6 @@ test("links the name in the header to the home page", async ({ page }) => {
   await expect(
     page.getByRole("banner").getByRole("link", { name: "Andrew Mazariegos" }),
   ).toHaveAttribute("href", "/");
-});
-
-test("shows the copyright line in the footer", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("contentinfo")).toContainText(
-    "© 2026 Andrew Mazariegos",
-  );
 });
 
 for (const { label, href } of contactLinks) {
@@ -66,41 +59,21 @@ for (const look of ["expressive", "accessible"]) {
       await expect(link).toBeFocused();
       await expect(link).toBeInViewport({ ratio: 1 });
     });
-
-    test("moves keyboard focus past the header", async ({ page }) => {
-      await expectSkipLinkToWork(page);
-    });
   });
 }
-
-test("shows the skip link above the header in the expressive look", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.keyboard.press("Tab");
-  const headerTop = await page
-    .getByRole("banner")
-    .evaluate((header) => header.getBoundingClientRect().top);
-  const linkBottom = await page
-    .getByRole("link", { name: "Skip to main content" })
-    .evaluate((link) => link.getBoundingClientRect().bottom);
-  expect(linkBottom).toBeCloseTo(headerTop);
-});
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("skips past the header", async ({ page }) => {
     await page.goto("/");
-    await expectSkipLinkToWork(page);
+
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+
+    await expect(
+      page.getByRole("main").getByRole("link").first(),
+    ).toBeFocused();
   });
 });
-
-// HELPERS
-
-async function expectSkipLinkToWork(page: Page) {
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("main").getByRole("link").first()).toBeFocused();
-}

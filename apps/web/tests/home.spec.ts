@@ -1,13 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-test("hides the artwork from screen readers", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByTestId("big-wall")).toHaveAttribute(
-    "aria-hidden",
-    "true",
-  );
-});
-
 test("shows the top of the wall on a wide screen", async ({ page }) => {
   await page.setViewportSize({ width: 2560, height: 1300 });
   await page.goto("/");

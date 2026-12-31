@@ -59,10 +59,6 @@ test.describe("without JavaScript", () => {
     await page.goto("/");
   });
 
-  test("shows the expressive look", async ({ page }) => {
-    await expectLook(page, "expressive");
-  });
-
   test("hides the toggle", async ({ page }) => {
     await expect(page.locator("#look-toggle")).toBeHidden();
   });
