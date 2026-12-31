@@ -1,6 +1,4 @@
-import { expect, test } from "@playwright/test";
-
-const heading = { level: 1, name: "Andrew Mazariegos" } as const;
+import { expect, type Page, test } from "@playwright/test";
 
 test.describe("look toggle", () => {
   test.beforeEach(async ({ page }) => {
@@ -8,58 +6,43 @@ test.describe("look toggle", () => {
   });
 
   test("starts with the expressive look", async ({ page }) => {
-    await expect(
-      page.getByRole("button", { name: "Accessible look", pressed: false }),
-    ).toBeVisible();
+    await expect(lookToggle(page)).toHaveAttribute("aria-pressed", "false");
   });
 
   test("switches the page to the accessible look by keyboard", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: "Accessible look" }).press("Enter");
-    await expect(page.getByRole("heading", heading)).toHaveCSS(
-      "font-family",
-      /Atkinson/,
-    );
+    await lookToggle(page).press("Enter");
+    await expectHeadingFont(page, /Atkinson/);
   });
 
   test("tells screen readers when the accessible look is on", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: "Accessible look" }).click();
-    await expect(
-      page.getByRole("button", { name: "Accessible look", pressed: true }),
-    ).toBeVisible();
+    await lookToggle(page).click();
+    await expect(lookToggle(page)).toHaveAttribute("aria-pressed", "true");
   });
 
   test("hides the tick when the accessible look is off", async ({ page }) => {
-    await expect(
-      page.getByRole("button", { name: "Accessible look" }),
-    ).toBeVisible();
-    await expect(page.locator("#look-toggle svg")).toBeHidden();
+    await expect(lookToggle(page)).toBeVisible();
+    await expect(lookToggle(page).locator("svg")).toBeHidden();
   });
 
   test("shows a tick when the accessible look is on", async ({ page }) => {
-    await page.getByRole("button", { name: "Accessible look" }).click();
-    await expect(page.locator("#look-toggle svg")).toBeVisible();
+    await lookToggle(page).click();
+    await expect(lookToggle(page).locator("svg")).toBeVisible();
   });
 
   test("remembers the choice after a reload", async ({ page }) => {
-    await page.getByRole("button", { name: "Accessible look" }).click();
+    await lookToggle(page).click();
     await page.reload();
-    await expect(page.getByRole("heading", heading)).toHaveCSS(
-      "font-family",
-      /Atkinson/,
-    );
+    await expectHeadingFont(page, /Atkinson/);
   });
 
   test("switches back to the expressive look", async ({ page }) => {
-    await page.getByRole("button", { name: "Accessible look" }).click();
-    await page.getByRole("button", { name: "Accessible look" }).click();
-    await expect(page.getByRole("heading", heading)).toHaveCSS(
-      "font-family",
-      /Barlow/,
-    );
+    await lookToggle(page).click();
+    await lookToggle(page).click();
+    await expectHeadingFont(page, /Barlow/);
   });
 });
 
@@ -71,13 +54,23 @@ test.describe("without JavaScript", () => {
   });
 
   test("shows the expressive look", async ({ page }) => {
-    await expect(page.getByRole("heading", heading)).toHaveCSS(
-      "font-family",
-      /Barlow/,
-    );
+    await expectHeadingFont(page, /Barlow/);
   });
 
   test("hides the toggle", async ({ page }) => {
     await expect(page.locator("#look-toggle")).toBeHidden();
   });
 });
+
+// HELPERS
+
+function lookToggle(page: Page) {
+  return page.getByRole("button", { name: "Accessible look" });
+}
+
+async function expectHeadingFont(page: Page, font: RegExp) {
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
+    "font-family",
+    font,
+  );
+}
