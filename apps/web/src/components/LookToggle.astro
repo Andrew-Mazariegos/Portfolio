@@ -24,6 +24,7 @@
 
 <script>
   import type { Look } from "@/data/appearance";
+  import { saveChoice } from "@/utils/save-choice";
 
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>("#look-toggle");
@@ -43,11 +44,7 @@
       const look: Look = isAccessible() ? "expressive" : "accessible";
       root.dataset["look"] = look;
       showState();
-      try {
-        localStorage.setItem("look", look);
-      } catch {
-        // Storage is blocked, so the choice lasts until the page is reloaded.
-      }
+      saveChoice("look", look);
     });
   }
 </script>

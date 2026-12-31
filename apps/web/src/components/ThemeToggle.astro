@@ -22,6 +22,7 @@
 
 <script>
   import type { Theme } from "@/data/appearance";
+  import { saveChoice } from "@/utils/save-choice";
 
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
@@ -44,11 +45,7 @@
       const theme: Theme = isDark() ? "light" : "dark";
       root.dataset["theme"] = theme;
       showState();
-      try {
-        localStorage.setItem("theme", theme);
-      } catch {
-        // Storage is blocked, so the choice lasts until the page is reloaded.
-      }
+      saveChoice("theme", theme);
     });
   }
 </script>
