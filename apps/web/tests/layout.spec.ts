@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { contactLinks } from "@/data/contact-links";
 
 test("links the name in the header to the home page", async ({ page }) => {
   await page.goto("/");
@@ -9,10 +10,22 @@ test("links the name in the header to the home page", async ({ page }) => {
 
 test("shows the copyright line in the footer", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("contentinfo")).toHaveText(
+  await expect(page.getByRole("contentinfo")).toContainText(
     "© 2026 Andrew Mazariegos",
   );
 });
+
+for (const { label, href } of contactLinks) {
+  test(`links to ${label} in the footer`, async ({ page }) => {
+    await page.goto("/");
+
+    await expect(
+      page
+        .getByRole("contentinfo")
+        .getByRole("link", { name: label, exact: true }),
+    ).toHaveAttribute("href", href);
+  });
+}
 
 test("keeps the footer at the bottom of a tall window", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1400 });

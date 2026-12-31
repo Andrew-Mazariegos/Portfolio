@@ -1,3 +1,37 @@
-<footer class="bg-footer text-footer-foreground accessible:border-t-3 page-gutter py-7">
-  <p>© 2026 Andrew Mazariegos</p>
+---
+import { contactLinks } from "@/data/contact-links";
+---
+
+<footer class="bg-footer text-footer-foreground accessible:border-t-3 page-gutter flex flex-wrap items-center gap-x-8 gap-y-2 py-7">
+  <h2 class="font-heading w-full text-2xl font-extrabold expressive:sm:w-auto">
+    Contact
+  </h2>
+  <ul class="flex flex-wrap gap-x-8 text-lg">
+    {contactLinks.map(({ label, href, icon }) => (
+      <li>
+        <a
+          href={href}
+          class="flex min-h-11 items-center gap-2.5 underline underline-offset-4 hover:decoration-3 focus-visible:outline-current"
+        >
+          {/* The accessible look has a light footer in the light theme, which needs the black icon. */}
+          <img
+            src={icon.black}
+            alt=""
+            loading="lazy"
+            class="hidden size-6 object-contain accessible:block accessible:dark:hidden"
+          />
+          <img
+            src={icon.white}
+            alt=""
+            loading="lazy"
+            class="size-6 object-contain accessible:hidden accessible:dark:block"
+          />
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="w-full expressive:lg:ml-auto expressive:lg:w-auto">
+    © 2026 Andrew Mazariegos
+  </p>
 </footer>
