@@ -28,7 +28,22 @@
   --color-footer: light-dark(#0b2f33, #061d20);
   --color-footer-foreground: #ffffff;
 
-  --shadow-card: 10px 10px 0 light-dark(#0d4b4a, #0a3736);
+  /* The colors of the artwork, which both looks share. */
+  --color-art-room: light-dark(#fdeedd, #0b2628);
+  --color-art-sky: light-dark(#c4ecea, #031214);
+  --color-art-sun: light-dark(#fff3cf, #f4f1dc);
+  --color-art-star: light-dark(transparent, #ffffff);
+  --color-art-frame: light-dark(#0d4b4a, #357370);
+  --color-art-back-wall: light-dark(#a6d3cc, #17474a);
+  --color-art-rock: light-dark(#17736f, #14625f);
+  --color-art-rock-light: light-dark(#5fb5ae, #4c9d97);
+  --color-art-rock-shadow: light-dark(#0d4b4a, #0a3736);
+  --color-art-red: light-dark(#f2603f, #ff8158);
+  --color-art-yellow: light-dark(#ffc845, #ffce58);
+  --color-art-chalk: light-dark(#fffaf0, #fff3b8);
+  --color-art-floor: light-dark(#0b2f33, #061d20);
+
+  --shadow-card: 10px 10px 0 var(--color-art-rock-shadow);
 
   --button-outlined-border: 2px;
   --button-outlined-radius: 4px;
