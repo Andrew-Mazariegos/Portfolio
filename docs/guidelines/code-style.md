@@ -31,11 +31,11 @@ Let types catch mistakes where they are made. This applies to tests too.
 
 - Keep lines that do one small job together, without blank lines between them.
 - Put one blank line between distinct steps, such as setup, main logic and the return.
-- Leave very short functions without blank lines.
+- Leave very short functions without blank lines. Tests have their own rule below.
 
 ## Tests
 
 Arrange, act, assert: set up the page, do one thing, then check the result.
 
-- Put a blank line between the three parts.
+- Put a blank line between the three parts, even in a short test.
 - Skip a part the test doesn't need.
