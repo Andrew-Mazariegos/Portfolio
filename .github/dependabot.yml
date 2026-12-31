@@ -12,8 +12,11 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
 
+  # Dependabot finds the workflows from /, but shared actions have to be listed.
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/setup
     schedule:
       interval: weekly
     commit-message:
