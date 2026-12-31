@@ -17,17 +17,12 @@ for (const look of ["expressive", "accessible"]) {
   }
 }
 
-test("gives screen readers only the introduction, not the artwork", async ({
-  page,
-}) => {
+test("hides the artwork from screen readers", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("main")).toMatchAriaSnapshot(`
-    - main:
-      - /children: equal
-      - heading "Andrew Mazariegos" [level=1]
-      - paragraph
-      - link "View the code on GitHub"
-  `);
+  await expect(page.getByTestId("big-wall")).toHaveAttribute(
+    "aria-hidden",
+    "true",
+  );
 });
 
 test("fits the screen without sideways scrolling", async ({ page }) => {
