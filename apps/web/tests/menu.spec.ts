@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { pages } from "@/data/pages";
+import { phoneSize } from "./helpers";
 
 for (const { label, href } of pages) {
   test(`links to ${label} on a wide screen`, async ({ page }) => {
@@ -12,7 +13,7 @@ for (const { label, href } of pages) {
 }
 
 test.describe("on a phone", () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+  test.use({ viewport: phoneSize });
 
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
@@ -45,24 +46,17 @@ test.describe("on a phone", () => {
     await expect(mainMenu(page)).toBeHidden();
     await expect(menuButton(page)).toBeFocused();
   });
-});
 
-test.describe("on a phone without JavaScript", () => {
-  test.use({
-    viewport: { width: 390, height: 844 },
-    javaScriptEnabled: false,
-  });
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
 
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-  });
+    test("shows the main menu", async ({ page }) => {
+      await expect(mainMenu(page)).toBeVisible();
+    });
 
-  test("shows the main menu", async ({ page }) => {
-    await expect(mainMenu(page)).toBeVisible();
-  });
-
-  test("hides the menu button", async ({ page }) => {
-    await expect(page.locator("#menu-button")).toBeHidden();
+    test("hides the menu button", async ({ page }) => {
+      await expect(page.locator("#menu-button")).toBeHidden();
+    });
   });
 });
 

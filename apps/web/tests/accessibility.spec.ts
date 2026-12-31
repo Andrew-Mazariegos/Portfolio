@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { looks, themes } from "@/data/appearance";
-import { saveLook } from "./helpers";
+import { phoneSize, saveLook } from "./helpers";
 
 // Add every new page here.
 const paths = ["/", "/404"];
@@ -40,7 +40,7 @@ for (const path of paths) {
 }
 
 test.describe("accessibility of the open menu on a phone", () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+  test.use({ viewport: phoneSize });
 
   for (const look of looks) {
     for (const colorScheme of themes) {
