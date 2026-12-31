@@ -11,6 +11,19 @@
 /* Styles for the expressive look only, such as expressive:border-3. */
 @custom-variant expressive (&:where(:root:not([data-look="accessible"]) *));
 
+/* Styles for the dark theme, whether the visitor or their system chose it. */
+@custom-variant dark {
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 /*
  * The expressive look, which visitors see first.
  * Each color is light-dark(light, dark). The browser picks one from color-scheme.
