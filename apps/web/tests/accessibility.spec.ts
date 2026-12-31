@@ -1,12 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-type Look = "expressive" | "accessible";
+const looks = ["expressive", "accessible"] as const;
 
-const looks: readonly Look[] = ["expressive", "accessible"];
-
-// Add every new page here. The second one shows the 404 page.
-const paths = ["/", "/no/such/page"];
+// Add every new page here.
+const paths = ["/", "/404"];
 
 for (const path of paths) {
   test.describe(`accessibility of ${path}`, () => {
