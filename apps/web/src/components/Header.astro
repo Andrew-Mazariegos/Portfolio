@@ -1,7 +1,7 @@
 ---
 import LookToggle from "@/components/LookToggle.astro";
+import MainMenu from "@/components/MainMenu.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
-import { pages } from "@/data/pages";
 ---
 
 <header class="bg-background flex flex-wrap items-center justify-between gap-x-7 gap-y-3 border-b-3 py-4 page-gutter">
@@ -11,20 +11,7 @@ import { pages } from "@/data/pages";
   >
     Andrew Mazariegos
   </a>
-  <nav aria-label="Main" class="flex-1 basis-70">
-    <ul class="flex flex-wrap gap-x-6 gap-y-1">
-      {pages.map(({ label, href }) => (
-        <li>
-          <a
-            href={href}
-            class="font-heading inline-flex min-h-11 items-center text-xl font-extrabold underline-offset-4 hover:underline accessible:text-lg accessible:font-bold accessible:underline accessible:hover:decoration-3"
-          >
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  <MainMenu />
   <div class="flex flex-wrap gap-2.5">
     <LookToggle />
     <ThemeToggle />
