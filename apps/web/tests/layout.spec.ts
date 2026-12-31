@@ -15,6 +15,18 @@ test("shows the copyright line in the footer", async ({ page }) => {
   );
 });
 
+for (const { label, href } of contactLinks) {
+  test(`links to ${label} in the footer`, async ({ page }) => {
+    await page.goto("/");
+
+    await expect(
+      page
+        .getByRole("contentinfo")
+        .getByRole("link", { name: label, exact: true }),
+    ).toHaveAttribute("href", href);
+  });
+}
+
 test("keeps the footer at the bottom of a tall window", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1400 });
   await page.goto("/");
@@ -77,18 +89,6 @@ test("shows the skip link above the header in the expressive look", async ({
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-
-  for (const { label, href } of contactLinks) {
-    test(`links to ${label} in the footer`, async ({ page }) => {
-      await page.goto("/");
-
-      await expect(
-        page
-          .getByRole("contentinfo")
-          .getByRole("link", { name: label, exact: true }),
-      ).toHaveAttribute("href", href);
-    });
-  }
 
   test("skips past the header", async ({ page }) => {
     await page.goto("/");

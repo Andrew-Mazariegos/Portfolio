@@ -6,8 +6,6 @@ import { contactLinks } from "@/data/contact-links";
   <h2 class="font-heading w-full text-2xl font-extrabold expressive:sm:w-auto">
     Contact
   </h2>
-  {/* Cloudflare hides email addresses until a script runs. These comments keep the email link working without JavaScript. */}
-  <!--email_off-->
   <ul class="flex flex-wrap gap-x-8 text-lg">
     {contactLinks.map(({ label, href, icon }) => (
       <li>
@@ -37,7 +35,6 @@ import { contactLinks } from "@/data/contact-links";
       </li>
     ))}
   </ul>
-  <!--/email_off-->
   <p class="w-full expressive:lg:ml-auto expressive:lg:w-auto">
     © 2026 Andrew Mazariegos
   </p>
