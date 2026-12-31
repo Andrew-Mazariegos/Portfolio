@@ -1,6 +1,7 @@
 ---
 import BigWall from "@/components/BigWall.astro";
 import ButtonLink from "@/components/ButtonLink.astro";
+import Introduction from "@/components/Introduction.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
@@ -11,12 +12,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
   <section class="page-gutter mx-auto w-full py-12 accessible:grid accessible:max-w-6xl accessible:items-center accessible:gap-9 accessible:md:grid-cols-2 expressive:relative expressive:flex expressive:min-h-150 expressive:flex-1 expressive:items-end expressive:sm:min-h-185">
     <BigWall />
     <div class="max-w-lg expressive:relative expressive:-rotate-1 expressive:bg-background expressive:border-3 expressive:p-5 expressive:shadow-card">
-      <h1 class="font-heading text-5xl font-extrabold text-balance wrap-anywhere sm:text-8xl accessible:text-4xl accessible:sm:text-5xl">
-        Andrew Mazariegos
-      </h1>
-      <p class="mt-4 mb-6 text-xl">
+      <Introduction heading="Andrew Mazariegos">
         Software engineer. More about my work is coming soon.
-      </p>
+      </Introduction>
       <ButtonLink href="https://github.com/Andrew-Mazariegos/Portfolio">
         View the code on GitHub
       </ButtonLink>
