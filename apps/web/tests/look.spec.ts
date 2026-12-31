@@ -1,6 +1,10 @@
 import { expect, type Page, test } from "@playwright/test";
+import type { Look } from "@/data/appearance";
 
-const headingFonts = { expressive: /Barlow/, accessible: /Atkinson/ };
+const headingFonts: Record<Look, RegExp> = {
+  expressive: /Barlow/,
+  accessible: /Atkinson/,
+};
 
 test.describe("look toggle", () => {
   test.beforeEach(async ({ page }) => {
@@ -74,7 +78,7 @@ function lookToggle(page: Page) {
   return page.getByRole("button", { name: "Accessible look" });
 }
 
-async function expectLook(page: Page, look: keyof typeof headingFonts) {
+async function expectLook(page: Page, look: Look) {
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
     "font-family",
     headingFonts[look],
