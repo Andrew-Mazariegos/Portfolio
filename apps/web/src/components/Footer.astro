@@ -16,19 +16,15 @@ import { contactLinks } from "@/data/contact-links";
           {/* The accessible look has a light footer in the light theme, which needs the black icon. */}
           <img
             src={icon.black}
-            width={icon.width}
-            height={icon.height}
             alt=""
             loading="lazy"
-            class="hidden h-6 w-auto accessible:block accessible:dark:hidden"
+            class="hidden size-6 object-contain accessible:block accessible:dark:hidden"
           />
           <img
             src={icon.white}
-            width={icon.width}
-            height={icon.height}
             alt=""
             loading="lazy"
-            class="h-6 w-auto accessible:hidden accessible:dark:block"
+            class="size-6 object-contain accessible:hidden accessible:dark:block"
           />
           {label}
         </a>
