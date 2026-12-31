@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { looks } from "@/data/appearance";
 import { contactLinks } from "@/data/contact-links";
+import { saveLook } from "./helpers";
 
 test("links the name in the header to the home page", async ({ page }) => {
   await page.goto("/");
@@ -48,9 +49,7 @@ test("continues the footer color past the end of the page", async ({
 for (const look of looks) {
   test.describe(`skip link in the ${look} look`, () => {
     test.beforeEach(async ({ page }) => {
-      await page.addInitScript((saved) => {
-        localStorage.setItem("look", saved);
-      }, look);
+      await saveLook(page, look);
       await page.goto("/");
     });
 
