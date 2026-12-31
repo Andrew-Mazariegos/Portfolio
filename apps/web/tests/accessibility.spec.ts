@@ -38,3 +38,25 @@ for (const path of paths) {
     });
   });
 }
+
+test.describe("accessibility of the open menu on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  for (const look of looks) {
+    for (const colorScheme of themes) {
+      test(`has no violations in the ${look} look in ${colorScheme} mode`, async ({
+        page,
+      }) => {
+        await page.emulateMedia({ colorScheme });
+        await saveLook(page, look);
+        await page.goto("/");
+        await page.getByRole("button", { name: "Menu" }).click();
+        await expect(page.locator("#main-menu")).toBeVisible();
+
+        const { violations } = await new AxeBuilder({ page }).analyze();
+
+        expect(violations).toEqual([]);
+      });
+    }
+  }
+});
