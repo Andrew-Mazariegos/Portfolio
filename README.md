@@ -1,6 +1,6 @@
 # Portfolio
 
-The source of [andrewmazariegos.dev](https://andrewmazariegos.dev), the personal site of Andrew Mazariegos. It is being built in the open, and right now it is a placeholder page.
+The source of [andrewmazariegos.dev](https://andrewmazariegos.dev), the personal site of Andrew Mazariegos. It is being built in the open, starting with the home page.
 
 ## Stack
 
