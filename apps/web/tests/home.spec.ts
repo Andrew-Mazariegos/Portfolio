@@ -26,11 +26,17 @@ test("shows the top of the wall on a wide screen", async ({ page }) => {
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("shows the name and the link to the code", async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     await page.goto("/");
+  });
+
+  test("shows the name", async ({ page }) => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Andrew Mazariegos" }),
     ).toBeVisible();
+  });
+
+  test("links to the code", async ({ page }) => {
     await expect(
       page.getByRole("link", { name: "View the code on GitHub" }),
     ).toHaveAttribute("href", "https://github.com/Andrew-Mazariegos/Portfolio");
