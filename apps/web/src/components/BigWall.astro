@@ -17,7 +17,15 @@ const colors = {
   chalk: "fill-art-chalk",
 };
 
-const holds = [
+interface Hold {
+  shape: keyof typeof shapes;
+  x: number;
+  y: number;
+  scale: number;
+  color: keyof typeof colors;
+}
+
+const holds: readonly Hold[] = [
   { shape: "round", x: 77, y: 547, scale: 0.26, color: "red" },
   { shape: "wide", x: 158, y: 488, scale: 0.24, color: "yellow" },
   { shape: "lumpy", x: 236, y: 576, scale: 0.28, color: "red" },
@@ -42,7 +50,7 @@ const holds = [
   { shape: "cone", x: 869, y: 341, scale: 0.42, color: "chalk" },
   { shape: "round", x: 929, y: 229, scale: 0.46, color: "chalk" },
   { shape: "wide", x: 896, y: 117, scale: 0.58, color: "chalk" },
-] as const;
+];
 ---
 
 {/* Decoration only, so screen readers skip it. */}
