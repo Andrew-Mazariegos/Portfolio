@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { looks } from "@/data/appearance";
 import { contactLinks } from "@/data/contact-links";
+import { pages } from "@/data/pages";
 import { saveLook } from "./helpers";
 
 test("links the name in the header to the home page", async ({ page }) => {
@@ -10,6 +11,18 @@ test("links the name in the header to the home page", async ({ page }) => {
     page.getByRole("banner").getByRole("link", { name: "Andrew Mazariegos" }),
   ).toHaveAttribute("href", "/");
 });
+
+for (const { label, href } of pages) {
+  test(`links to ${label} in the main menu`, async ({ page }) => {
+    await page.goto("/");
+
+    await expect(
+      page
+        .getByRole("navigation", { name: "Main" })
+        .getByRole("link", { name: label, exact: true }),
+    ).toHaveAttribute("href", href);
+  });
+}
 
 // Here because these tests also run at phone size.
 for (const name of ["Accessible look", "Dark mode"]) {
