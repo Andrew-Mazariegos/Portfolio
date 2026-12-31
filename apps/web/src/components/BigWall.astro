@@ -1,0 +1,160 @@
+---
+const wallOutline =
+  "M690 780l40-300 50-60 20-190 60-90 80-60 90 20 40 70 70 40 30 220 70 90 40 260z";
+
+const shapes = {
+  round:
+    "M50 4C78 2 98 22 95 52 92 82 70 98 44 95 18 92 2 70 6 42 9 18 26 6 50 4Z",
+  wide: "M12 40C16 12 84 6 92 34 98 58 86 88 56 92 24 96 4 72 12 40Z",
+  lumpy:
+    "M30 8C52 0 70 18 84 34 98 52 92 78 72 90 48 100 14 92 8 66 2 42 10 16 30 8Z",
+  cone: "M50 6C62 6 96 74 92 86 88 96 12 96 8 86 4 74 38 6 50 6Z",
+};
+
+const colors = {
+  red: "fill-art-red",
+  yellow: "fill-art-yellow",
+  chalk: "fill-art-chalk",
+};
+
+interface Hold {
+  shape: keyof typeof shapes;
+  x: number;
+  y: number;
+  scale: number;
+  color: keyof typeof colors;
+}
+
+const holds: readonly Hold[] = [
+  { shape: "round", x: 77, y: 547, scale: 0.26, color: "red" },
+  { shape: "wide", x: 158, y: 488, scale: 0.24, color: "yellow" },
+  { shape: "lumpy", x: 236, y: 576, scale: 0.28, color: "red" },
+  { shape: "cone", x: 368, y: 518, scale: 0.24, color: "yellow" },
+  { shape: "round", x: 457, y: 457, scale: 0.26, color: "red" },
+  { shape: "wide", x: 547, y: 547, scale: 0.26, color: "yellow" },
+  { shape: "cone", x: 138, y: 608, scale: 0.24, color: "yellow" },
+  { shape: "lumpy", x: 488, y: 608, scale: 0.24, color: "red" },
+  { shape: "cone", x: 783, y: 503, scale: 0.34, color: "red" },
+  { shape: "round", x: 805, y: 385, scale: 0.3, color: "red" },
+  { shape: "lumpy", x: 990, y: 570, scale: 0.4, color: "yellow" },
+  { shape: "wide", x: 1043, y: 453, scale: 0.34, color: "yellow" },
+  { shape: "cone", x: 995, y: 335, scale: 0.3, color: "red" },
+  { shape: "round", x: 1098, y: 538, scale: 0.44, color: "red" },
+  { shape: "lumpy", x: 1072, y: 312, scale: 0.36, color: "yellow" },
+  { shape: "cone", x: 1142, y: 662, scale: 0.36, color: "yellow" },
+  { shape: "lumpy", x: 750, y: 620, scale: 0.4, color: "yellow" },
+  { shape: "wide", x: 995, y: 175, scale: 0.3, color: "yellow" },
+  { shape: "wide", x: 885, y: 641, scale: 0.54, color: "chalk" },
+  { shape: "round", x: 850, y: 548, scale: 0.44, color: "chalk" },
+  { shape: "lumpy", x: 913, y: 443, scale: 0.5, color: "chalk" },
+  { shape: "cone", x: 869, y: 341, scale: 0.42, color: "chalk" },
+  { shape: "round", x: 929, y: 229, scale: 0.46, color: "chalk" },
+  { shape: "wide", x: 896, y: 117, scale: 0.58, color: "chalk" },
+];
+---
+
+{/*
+  Decoration only, so screen readers skip it.
+  The drawing always fits the height of its box. The room carries on past its left edge to fill wide boxes, and narrow boxes cut that side off.
+*/}
+<div class="overflow-hidden accessible:relative accessible:order-last accessible:h-75 accessible:rounded-md expressive:absolute expressive:inset-0">
+  <svg
+    viewBox="0 0 1280 780"
+    aria-hidden="true"
+    data-testid="big-wall"
+    class="absolute right-0 h-full overflow-visible"
+  >
+    <defs>
+      <pattern
+        id="bolt-holes"
+        width="34"
+        height="34"
+        patternUnits="userSpaceOnUse"
+      >
+        <circle cx="17" cy="17" r="2.6" class="fill-art-rock-shadow" />
+      </pattern>
+    </defs>
+
+    {/* The room and its window. */}
+    <rect x="-2560" width="3840" height="780" class="fill-art-room" />
+    <path d="M48 60h600v210H48z" class="fill-art-sky" />
+    <circle cx="600" cy="130" r="38" class="fill-art-sun" />
+    <path
+      d="M90 100h4v4h-4zM170 160h3v3h-3zM250 90h4v4h-4zM330 170h3v3h-3zM420 110h4v4h-4zM500 150h3v3h-3zM560 90h4v4h-4zM130 210h3v3h-3zM380 220h4v4h-4zM540 220h3v3h-3z"
+      class="fill-art-star"
+    />
+    <path
+      d="M48 60h600v210H48zM198 60v210M348 60v210M498 60v210M48 165h600"
+      fill="none"
+      stroke-width="10"
+      class="stroke-art-frame"
+    />
+
+    {/* The low wall at the back. */}
+    <path
+      d="M-2560 780V400l340 40 300-70 320 60 280-80 260 90 220-60 240 70 300-90 180 80 120-20 120-40 130 60 150-80 170 50 130-30 60 400z"
+      class="fill-art-back-wall"
+    />
+    <path
+      d="M250 440l150-80 40 420H220z"
+      opacity=".35"
+      class="fill-art-rock-light"
+    />
+
+    {/* The big wall. */}
+    <path d={wallOutline} class="fill-art-rock" />
+    <path
+      d="M940 80l90 20 40 70 70 40 30 220 70 90 40 260h-260l30-220-50-160 40-130z"
+      opacity=".55"
+      class="fill-art-rock-shadow"
+    />
+    <path
+      d="M730 480l50-60 20-190 60-90 80-60-46 90-40 180-50 120-60 330h-54z"
+      opacity=".8"
+      class="fill-art-rock-light"
+    />
+    <path d={wallOutline} fill="url(#bolt-holes)" opacity=".6" />
+    <path
+      d="M894 170L854 350 804 470M990 260L950 420 1000 560M1070 170L1000 260M1170 430L1020 500"
+      fill="none"
+      stroke-width="4"
+      opacity=".7"
+      class="stroke-art-rock-shadow"
+    />
+
+    {holds.map(({ shape, x, y, scale, color }) => (
+      <g transform={`translate(${x} ${y}) scale(${scale})`}>
+        <path
+          d={shapes[shape]}
+          transform="translate(0 9)"
+          class="fill-art-rock-shadow"
+        />
+        <path d={shapes[shape]} class={colors[color]} />
+        <circle cx="50" cy="54" r="6" class="fill-art-rock-shadow" />
+      </g>
+    ))}
+
+    <g transform="rotate(-4 1000 672)">
+      <path d="M952 655h92v32h-92z" class="fill-white" />
+      <text
+        x="998"
+        y="679"
+        text-anchor="middle"
+        font-size="22"
+        class="fill-art-rock-shadow font-heading font-extrabold"
+      >
+        START
+      </text>
+    </g>
+
+    {/* The floor mats. */}
+    <path d="M-2560 706h3840v74h-3840z" class="fill-art-floor" />
+    <path d="M-2560 706h3840v12h-3840z" class="fill-art-red" />
+    <path
+      d="M1142 749H-2560"
+      stroke-width="62"
+      stroke-dasharray="4 306"
+      class="stroke-art-red"
+    />
+  </svg>
+</div>
