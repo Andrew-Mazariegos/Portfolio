@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import type { Theme } from "@/data/appearance";
 
 test.describe("theme toggle", () => {
   test.use({ colorScheme: "light" });
@@ -52,6 +53,9 @@ function themeToggle(page: Page) {
   return page.getByRole("button", { name: "Dark mode" });
 }
 
-async function expectColorScheme(page: Page, colorScheme: string) {
+async function expectColorScheme(
+  page: Page,
+  colorScheme: Theme | "light dark",
+) {
   await expect(page.locator("html")).toHaveCSS("color-scheme", colorScheme);
 }

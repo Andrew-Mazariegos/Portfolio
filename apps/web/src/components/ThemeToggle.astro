@@ -21,6 +21,8 @@
 </button>
 
 <script>
+  import type { Theme } from "@/data/appearance";
+
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -39,7 +41,7 @@
     toggle.hidden = false;
     systemDark.addEventListener("change", showState);
     toggle.addEventListener("click", () => {
-      const theme = isDark() ? "light" : "dark";
+      const theme: Theme = isDark() ? "light" : "dark";
       root.dataset["theme"] = theme;
       showState();
       try {

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-
-const looks = ["expressive", "accessible"] as const;
+import { looks, themes } from "@/data/appearance";
+import { saveLook } from "./helpers";
 
 // Add every new page here.
 const paths = ["/", "/404"];
@@ -9,15 +9,14 @@ const paths = ["/", "/404"];
 for (const path of paths) {
   test.describe(`accessibility of ${path}`, () => {
     for (const look of looks) {
-      for (const colorScheme of ["light", "dark"] as const) {
+      for (const colorScheme of themes) {
         test(`has no violations in the ${look} look in ${colorScheme} mode`, async ({
           page,
         }) => {
           await page.emulateMedia({ colorScheme });
-          await page.addInitScript((saved) => {
-            localStorage.setItem("look", saved);
-          }, look);
+          await saveLook(page, look);
           await page.goto(path);
+          await expect(page.locator("html")).toHaveAttribute("data-look", look);
 
           const { violations } = await new AxeBuilder({ page }).analyze();
 
