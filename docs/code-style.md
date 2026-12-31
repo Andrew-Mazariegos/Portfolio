@@ -1,0 +1,41 @@
+# Code style
+
+Prettier and ESLint handle formatting. These rules cover what they don't.
+
+## One responsibility
+
+Give each function, component and test one job.
+
+- If describing it needs an "and", consider splitting it.
+- Split when the parts change for different reasons or are useful on their own, not only to make something shorter.
+- A test checks one behavior, and its name says which. It can use several assertions to do that.
+
+## Duplication
+
+Write each fact once, such as a link, a color or a list that both a page and its test use.
+
+- Share code when the copies must always change together.
+- Leave similar code apart when it only looks alike today.
+- In tests, some repetition is fine if it keeps each test easy to read on its own.
+
+## Types
+
+Let types catch mistakes where they are made. This applies to tests too.
+
+- Give lists and data that people edit by hand a type.
+- Prefer exact types, such as a list of allowed names, over `string`.
+- Skip a type that TypeScript already works out correctly.
+- Avoid `any`, and avoid `as` when it only silences an error.
+
+## Vertical spacing
+
+- Keep lines that do one small job together, without blank lines between them.
+- Put one blank line between distinct steps, such as setup, main logic and the return.
+- Leave very short functions without blank lines.
+
+## Tests
+
+Arrange, act, assert: set up the page, do one thing, then check the result.
+
+- Put a blank line between the three parts.
+- Skip a part the test doesn't need.
