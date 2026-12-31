@@ -36,6 +36,15 @@ test.describe("on a phone", () => {
 
     await expect(mainMenu(page)).toBeHidden();
   });
+
+  test("closes with Esc and returns to the menu button", async ({ page }) => {
+    await menuButton(page).click();
+
+    await mainMenu(page).getByRole("link").first().press("Escape");
+
+    await expect(mainMenu(page)).toBeHidden();
+    await expect(menuButton(page)).toBeFocused();
+  });
 });
 
 test.describe("on a phone without JavaScript", () => {
