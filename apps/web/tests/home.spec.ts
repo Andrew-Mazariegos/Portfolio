@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("hides the artwork from screen readers", async ({ page }) => {
   await page.goto("/");
+
   await expect(page.getByTestId("big-wall")).toHaveAttribute(
     "aria-hidden",
     "true",

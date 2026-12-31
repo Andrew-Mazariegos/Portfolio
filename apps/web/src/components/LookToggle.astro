@@ -40,6 +40,7 @@
   if (toggle) {
     showState();
     toggle.hidden = false;
+
     toggle.addEventListener("click", () => {
       const look: Look = isAccessible() ? "expressive" : "accessible";
       root.dataset["look"] = look;

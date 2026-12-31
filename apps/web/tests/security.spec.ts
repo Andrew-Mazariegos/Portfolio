@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("sends the security headers", async ({ request }) => {
   const response = await request.get("/");
+
   expect(response.headers()).toMatchObject({
     "content-security-policy":
       "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
@@ -18,6 +19,8 @@ test("has nothing blocked by the content security policy", async ({ page }) => {
       blocked.push(`${event.effectiveDirective}: ${event.blockedURI}`);
     });
   });
+
   await page.goto("/");
+
   expect(await page.evaluate("blocked")).toEqual([]);
 });

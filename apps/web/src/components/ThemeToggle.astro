@@ -40,6 +40,7 @@
   if (toggle) {
     showState();
     toggle.hidden = false;
+
     systemDark.addEventListener("change", showState);
     toggle.addEventListener("click", () => {
       const theme: Theme = isDark() ? "light" : "dark";

@@ -10,23 +10,28 @@ test.describe("theme toggle", () => {
 
   test("switches the page to dark by keyboard", async ({ page }) => {
     await themeToggle(page).press("Enter");
+
     await expectColorScheme(page, "dark");
   });
 
   test("remembers the choice after a reload", async ({ page }) => {
     await themeToggle(page).click();
     await page.reload();
+
     await expectColorScheme(page, "dark");
   });
 
   test("updates when the system setting changes", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
+
     await expect(themeToggle(page)).toHaveAttribute("aria-pressed", "true");
   });
 
   test("overrides a dark system setting", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
+
     await themeToggle(page).click();
+
     await expectColorScheme(page, "light");
   });
 });
