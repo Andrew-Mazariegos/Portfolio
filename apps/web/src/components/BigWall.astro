@@ -75,20 +75,38 @@ const holds: readonly Hold[] = [
       </pattern>
     </defs>
 
-    {/* The room and its window. */}
+    {/* The room. */}
     <rect x="-2560" width="3840" height="780" class="fill-art-room" />
-    <path d="M48 60h600v210H48z" class="fill-art-sky" />
-    <circle cx="600" cy="130" r="38" class="fill-art-sun" />
-    <path
-      d="M90 100h4v4h-4zM170 160h3v3h-3zM250 90h4v4h-4zM330 170h3v3h-3zM420 110h4v4h-4zM500 150h3v3h-3zM560 90h4v4h-4zM130 210h3v3h-3zM380 220h4v4h-4zM540 220h3v3h-3z"
-      class="fill-art-star"
-    />
-    <path
-      d="M48 60h600v210H48zM198 60v210M348 60v210M498 60v210M48 165h600"
-      fill="none"
-      stroke-width="10"
-      class="stroke-art-frame"
-    />
+
+    {/* The window. Narrow screens cut it off in the expressive look, so they get one behind the big wall instead. */}
+    <g class="expressive:max-md:hidden">
+      <path d="M48 60h600v210H48z" class="fill-art-sky" />
+      <circle cx="600" cy="130" r="38" class="fill-art-sun" />
+      <path
+        d="M90 100h4v4h-4zM170 160h3v3h-3zM250 90h4v4h-4zM330 170h3v3h-3zM420 110h4v4h-4zM500 150h3v3h-3zM560 90h4v4h-4zM130 210h3v3h-3zM380 220h4v4h-4zM540 220h3v3h-3z"
+        class="fill-art-star"
+      />
+      <path
+        d="M48 60h600v210H48zM198 60v210M348 60v210M498 60v210M48 165h600"
+        fill="none"
+        stroke-width="10"
+        class="stroke-art-frame"
+      />
+    </g>
+    <g class="hidden expressive:max-md:block">
+      <path d="M846 26h412v240H846z" class="fill-art-sky" />
+      <circle cx="1196" cy="92" r="34" class="fill-art-sun" />
+      <path
+        d="M872 60h5v5h-5zM902 124h4v4h-4zM930 52h4v4h-4zM1062 66h5v5h-5zM1104 122h4v4h-4zM1128 54h4v4h-4zM1146 158h5v5h-5zM1230 176h4v4h-4zM1190 212h5v5h-5zM866 196h4v4h-4zM1232 52h4v4h-4z"
+        class="fill-art-star"
+      />
+      <path
+        d="M846 26h412v240H846zM983 26v240M1120 26v240M846 146h412"
+        fill="none"
+        stroke-width="10"
+        class="stroke-art-frame"
+      />
+    </g>
 
     {/* The low wall at the back. */}
     <path
