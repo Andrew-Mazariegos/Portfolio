@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { contactLinks } from "@/data/contact-links";
 
 test("links the name in the header to the home page", async ({ page }) => {
   await page.goto("/");
@@ -77,15 +78,14 @@ test("shows the skip link above the header in the expressive look", async ({
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const [name, href] of [
-    ["hello@andrewmazariegos.dev", "mailto:hello@andrewmazariegos.dev"],
-    ["GitHub", "https://github.com/Andrew-Mazariegos"],
-    ["LinkedIn", "https://www.linkedin.com/in/andrew-mazariegos/"],
-  ] as const) {
-    test(`links to ${name} in the footer`, async ({ page }) => {
+  for (const { label, href } of contactLinks) {
+    test(`links to ${label} in the footer`, async ({ page }) => {
       await page.goto("/");
+
       await expect(
-        page.getByRole("contentinfo").getByRole("link", { name, exact: true }),
+        page
+          .getByRole("contentinfo")
+          .getByRole("link", { name: label, exact: true }),
       ).toHaveAttribute("href", href);
     });
   }
