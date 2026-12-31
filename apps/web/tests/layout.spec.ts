@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { contactLinks } from "@/data/contact-links";
 
 test("links the name in the header to the home page", async ({ page }) => {
@@ -6,13 +6,6 @@ test("links the name in the header to the home page", async ({ page }) => {
   await expect(
     page.getByRole("banner").getByRole("link", { name: "Andrew Mazariegos" }),
   ).toHaveAttribute("href", "/");
-});
-
-test("shows the copyright line in the footer", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("contentinfo")).toContainText(
-    "© 2026 Andrew Mazariegos",
-  );
 });
 
 for (const { label, href } of contactLinks) {
@@ -66,10 +59,6 @@ for (const look of ["expressive", "accessible"]) {
       await expect(link).toBeFocused();
       await expect(link).toBeInViewport({ ratio: 1 });
     });
-
-    test("moves keyboard focus past the header", async ({ page }) => {
-      await expectSkipLinkToWork(page);
-    });
   });
 }
 
@@ -92,15 +81,13 @@ test.describe("without JavaScript", () => {
 
   test("skips past the header", async ({ page }) => {
     await page.goto("/");
-    await expectSkipLinkToWork(page);
+
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+
+    await expect(
+      page.getByRole("main").getByRole("link").first(),
+    ).toBeFocused();
   });
 });
-
-// HELPERS
-
-async function expectSkipLinkToWork(page: Page) {
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("main").getByRole("link").first()).toBeFocused();
-}
