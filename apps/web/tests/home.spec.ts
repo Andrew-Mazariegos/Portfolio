@@ -25,6 +25,21 @@ test("hides the artwork from screen readers", async ({ page }) => {
   );
 });
 
+test("shows the top of the wall on a wide screen", async ({ page }) => {
+  await page.setViewportSize({ width: 2560, height: 1300 });
+  await page.goto("/");
+
+  const headerBottom = await page
+    .getByRole("banner")
+    .evaluate((header) => header.getBoundingClientRect().bottom);
+  const wallTop = await page
+    .getByTestId("big-wall")
+    .locator(".fill-art-rock")
+    .evaluate((wall) => wall.getBoundingClientRect().top);
+
+  expect(wallTop).toBeGreaterThan(headerBottom);
+});
+
 test("fits the screen without sideways scrolling", async ({ page }) => {
   await page.goto("/");
   // Not window.innerWidth, which grows on phones when the content is too wide.
