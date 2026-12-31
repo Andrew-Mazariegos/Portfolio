@@ -12,7 +12,18 @@ export default defineConfig({
   use: { baseURL: url, channel: "chrome" },
   projects: [
     { name: "desktop", use: devices["Desktop Chrome"] },
-    { name: "phone", use: devices["Pixel 7"] },
+    {
+      name: "phone",
+      use: devices["Pixel 7"],
+      // These check the same thing at any screen size, so desktop is enough.
+      testIgnore: [
+        "link-preview.spec.ts",
+        "look.spec.ts",
+        "security.spec.ts",
+        "sitemap.spec.ts",
+        "theme.spec.ts",
+      ],
+    },
   ],
   webServer: {
     // Cloudflare's local server, because Astro's doesn't apply public/_headers.

@@ -10,6 +10,18 @@ test("links the name in the header to the home page", async ({ page }) => {
   ).toHaveAttribute("href", "/");
 });
 
+// Here because these tests also run at phone size.
+for (const name of ["Accessible look", "Dark mode"]) {
+  test(`turns on ${name} from the header`, async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name });
+
+    await toggle.click();
+
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  });
+}
+
 for (const { label, href } of contactLinks) {
   test(`links to ${label} in the footer`, async ({ page }) => {
     await page.goto("/");

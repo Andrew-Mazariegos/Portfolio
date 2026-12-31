@@ -13,12 +13,6 @@ test.describe("theme toggle", () => {
     await expectColorScheme(page, "dark");
   });
 
-  test("tells screen readers that dark mode is on", async ({ page }) => {
-    const toggle = themeToggle(page);
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  });
-
   test("remembers the choice after a reload", async ({ page }) => {
     await themeToggle(page).click();
     await page.reload();
