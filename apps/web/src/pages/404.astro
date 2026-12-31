@@ -1,5 +1,6 @@
 ---
 import ButtonLink from "@/components/ButtonLink.astro";
+import Introduction from "@/components/Introduction.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
@@ -8,12 +9,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
   description="This page doesn't exist on the site of Andrew Mazariegos."
 >
   <section class="page-gutter mx-auto w-full max-w-6xl py-12">
-    <h1 class="font-heading text-5xl font-extrabold text-balance sm:text-8xl accessible:text-4xl accessible:sm:text-5xl">
-      Page not found
-    </h1>
-    <p class="mt-4 mb-6 text-xl">
+    <Introduction heading="Page not found">
       The address may be wrong, or the page may have moved.
-    </p>
+    </Introduction>
     <ButtonLink href="/">Go to the home page</ButtonLink>
   </section>
 </BaseLayout>
