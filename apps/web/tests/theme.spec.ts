@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 test.describe("theme toggle", () => {
   test.use({ colorScheme: "light" });
@@ -8,33 +8,31 @@ test.describe("theme toggle", () => {
   });
 
   test("switches the page to dark by keyboard", async ({ page }) => {
-    await page.getByRole("button", { name: "Dark mode" }).press("Enter");
-    await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+    await themeToggle(page).press("Enter");
+    await expectColorScheme(page, "dark");
   });
 
   test("tells screen readers that dark mode is on", async ({ page }) => {
-    const toggle = page.getByRole("button", { name: "Dark mode" });
+    const toggle = themeToggle(page);
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
   });
 
   test("remembers the choice after a reload", async ({ page }) => {
-    await page.getByRole("button", { name: "Dark mode" }).click();
+    await themeToggle(page).click();
     await page.reload();
-    await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+    await expectColorScheme(page, "dark");
   });
 
   test("updates when the system setting changes", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await expect(
-      page.getByRole("button", { name: "Dark mode" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    await expect(themeToggle(page)).toHaveAttribute("aria-pressed", "true");
   });
 
   test("overrides a dark system setting", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.getByRole("button", { name: "Dark mode" }).click();
-    await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+    await themeToggle(page).click();
+    await expectColorScheme(page, "light");
   });
 });
 
@@ -46,10 +44,20 @@ test.describe("without JavaScript", () => {
   });
 
   test("follows the system setting", async ({ page }) => {
-    await expect(page.locator("html")).toHaveCSS("color-scheme", "light dark");
+    await expectColorScheme(page, "light dark");
   });
 
   test("hides the toggle", async ({ page }) => {
     await expect(page.locator("#theme-toggle")).toBeHidden();
   });
 });
+
+// HELPERS
+
+function themeToggle(page: Page) {
+  return page.getByRole("button", { name: "Dark mode" });
+}
+
+async function expectColorScheme(page: Page, colorScheme: string) {
+  await expect(page.locator("html")).toHaveCSS("color-scheme", colorScheme);
+}
