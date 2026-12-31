@@ -19,18 +19,21 @@ test.describe("look toggle", () => {
   test("tells screen readers when the accessible look is on", async ({
     page,
   }) => {
-    await lookToggle(page).click();
-    await expect(lookToggle(page)).toHaveAttribute("aria-pressed", "true");
+    const toggle = lookToggle(page);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
   });
 
   test("hides the tick when the accessible look is off", async ({ page }) => {
-    await expect(lookToggle(page)).toBeVisible();
-    await expect(lookToggle(page).locator("svg")).toBeHidden();
+    const toggle = lookToggle(page);
+    await expect(toggle).toBeVisible();
+    await expect(toggle.locator("svg")).toBeHidden();
   });
 
   test("shows a tick when the accessible look is on", async ({ page }) => {
-    await lookToggle(page).click();
-    await expect(lookToggle(page).locator("svg")).toBeVisible();
+    const toggle = lookToggle(page);
+    await toggle.click();
+    await expect(toggle.locator("svg")).toBeVisible();
   });
 
   test("remembers the choice after a reload", async ({ page }) => {
@@ -40,8 +43,9 @@ test.describe("look toggle", () => {
   });
 
   test("switches back to the expressive look", async ({ page }) => {
-    await lookToggle(page).click();
-    await lookToggle(page).click();
+    const toggle = lookToggle(page);
+    await toggle.click();
+    await toggle.click();
     await expectHeadingFont(page, /Barlow/);
   });
 });
