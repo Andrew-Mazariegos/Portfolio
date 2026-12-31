@@ -1,5 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
+const headingFonts = { expressive: /Barlow/, accessible: /Atkinson/ };
+
 test.describe("look toggle", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
@@ -13,7 +15,7 @@ test.describe("look toggle", () => {
     page,
   }) => {
     await lookToggle(page).press("Enter");
-    await expectHeadingFont(page, /Atkinson/);
+    await expectLook(page, "accessible");
   });
 
   test("tells screen readers when the accessible look is on", async ({
@@ -39,14 +41,14 @@ test.describe("look toggle", () => {
   test("remembers the choice after a reload", async ({ page }) => {
     await lookToggle(page).click();
     await page.reload();
-    await expectHeadingFont(page, /Atkinson/);
+    await expectLook(page, "accessible");
   });
 
   test("switches back to the expressive look", async ({ page }) => {
     const toggle = lookToggle(page);
     await toggle.click();
     await toggle.click();
-    await expectHeadingFont(page, /Barlow/);
+    await expectLook(page, "expressive");
   });
 });
 
@@ -58,7 +60,7 @@ test.describe("without JavaScript", () => {
   });
 
   test("shows the expressive look", async ({ page }) => {
-    await expectHeadingFont(page, /Barlow/);
+    await expectLook(page, "expressive");
   });
 
   test("hides the toggle", async ({ page }) => {
@@ -72,9 +74,9 @@ function lookToggle(page: Page) {
   return page.getByRole("button", { name: "Accessible look" });
 }
 
-async function expectHeadingFont(page: Page, font: RegExp) {
+async function expectLook(page: Page, look: keyof typeof headingFonts) {
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
     "font-family",
-    font,
+    headingFonts[look],
   );
 }
