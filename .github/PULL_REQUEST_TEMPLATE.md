@@ -12,6 +12,8 @@
 
 **Trade-offs:** <!-- Optional. Why this approach over the obvious alternative. -->
 
+**Sources:** <!-- Optional. Links that back up anything a reader couldn't easily confirm, such as how a tool behaves or why a standard applies. Prefer official documentation, and say what each link shows. -->
+
 ## How it was tested
 
 <!-- What you ran or tried by hand, and the steps to repeat it. -->
