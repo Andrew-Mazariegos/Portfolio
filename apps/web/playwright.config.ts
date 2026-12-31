@@ -15,10 +15,11 @@ export default defineConfig({
     {
       name: "phone",
       use: devices["Pixel 7"],
-      // These check the same thing at any screen size, so desktop is enough.
+      // These check the same thing at any screen size, or set their own.
       testIgnore: [
         "link-preview.spec.ts",
         "look.spec.ts",
+        "menu.spec.ts",
         "security.spec.ts",
         "sitemap.spec.ts",
         "theme.spec.ts",

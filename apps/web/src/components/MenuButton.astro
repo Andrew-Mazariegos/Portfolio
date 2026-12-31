@@ -1,0 +1,33 @@
+{/* Shows and hides the main menu on phones. Header.astro styles the menu from this button's aria-expanded. */}
+<button
+  type="button"
+  id="menu-button"
+  aria-controls="main-menu"
+  aria-expanded="false"
+  class="peer group button-outlined inline-flex min-h-11 items-center gap-2 px-3 leading-tight font-bold underline-offset-4 hover:underline sm:hidden noscript:hidden"
+>
+  <svg
+    viewBox="0 0 24 24"
+    class="size-5"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3"
+    aria-hidden="true"
+  >
+    <path d="M3 6h18M3 12h18M3 18h18" class="group-aria-expanded:hidden"></path>
+    <path
+      d="m5 5 14 14M19 5 5 19"
+      class="hidden group-aria-expanded:block"
+    ></path>
+  </svg>
+  Menu
+</button>
+
+<script>
+  const button = document.querySelector("#menu-button");
+
+  button?.addEventListener("click", () => {
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+  });
+</script>
