@@ -3,11 +3,11 @@
 // Runs before the page appears, so a saved theme or look doesn't flash the wrong one.
 try {
   const theme = localStorage.getItem("theme");
-  if (theme === "light" || theme === "dark") {
+  if (theme) {
     document.documentElement.dataset.theme = theme;
   }
   const look = localStorage.getItem("look");
-  if (look === "expressive" || look === "accessible") {
+  if (look) {
     document.documentElement.dataset.look = look;
   }
 } catch {
