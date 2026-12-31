@@ -1,0 +1,14 @@
+---
+interface Props {
+  heading: string;
+}
+
+const { heading } = Astro.props;
+---
+
+<h1 class="font-heading text-5xl font-extrabold text-balance wrap-anywhere sm:text-8xl accessible:text-4xl accessible:sm:text-5xl">
+  {heading}
+</h1>
+<p class="mt-4 mb-6 text-xl">
+  <slot />
+</p>
