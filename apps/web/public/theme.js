@@ -6,6 +6,7 @@ try {
   if (theme) {
     document.documentElement.dataset.theme = theme;
   }
+
   const look = localStorage.getItem("look");
   if (look) {
     document.documentElement.dataset.look = look;

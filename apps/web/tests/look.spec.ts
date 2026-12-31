@@ -19,31 +19,38 @@ test.describe("look toggle", () => {
     page,
   }) => {
     await lookToggle(page).press("Enter");
+
     await expectLook(page, "accessible");
   });
 
   test("hides the tick when the accessible look is off", async ({ page }) => {
     const toggle = lookToggle(page);
+
     await expect(toggle).toBeVisible();
     await expect(toggle.locator("svg")).toBeHidden();
   });
 
   test("shows a tick when the accessible look is on", async ({ page }) => {
     const toggle = lookToggle(page);
+
     await toggle.click();
+
     await expect(toggle.locator("svg")).toBeVisible();
   });
 
   test("remembers the choice after a reload", async ({ page }) => {
     await lookToggle(page).click();
     await page.reload();
+
     await expectLook(page, "accessible");
   });
 
   test("switches back to the expressive look", async ({ page }) => {
     const toggle = lookToggle(page);
+
     await toggle.click();
     await toggle.click();
+
     await expectLook(page, "expressive");
   });
 });

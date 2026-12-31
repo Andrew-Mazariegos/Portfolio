@@ -4,6 +4,7 @@ const wrongAddress = "/no/such/page";
 
 test("answers a wrong address with a 404 status", async ({ request }) => {
   const response = await request.get(wrongAddress);
+
   expect(response.status()).toBe(404);
 });
 
