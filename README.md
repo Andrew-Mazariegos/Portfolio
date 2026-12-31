@@ -53,8 +53,7 @@ GitHub runs `pnpm check` on each pull request. If it passes, the pull request ge
 ```
 apps/web/          The site
 docs/decisions/    Why the big choices were made
-docs/commit-guidelines.md
-                   How to name branches and write commits
+docs/guidelines/   How to write code, name branches and write commits
 .github/           Checks, deploys, previews, weekly dependency updates and the
                    pull request template
 ```
