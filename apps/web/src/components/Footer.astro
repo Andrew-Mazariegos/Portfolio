@@ -6,14 +6,14 @@ import { contactLinks } from "@/data/contact-links";
   <h2 class="font-heading w-full text-2xl font-extrabold expressive:sm:w-auto">
     Contact
   </h2>
-  {/* Cloudflare hides email addresses until a script runs. These comments keep this one readable without JavaScript. */}
+  {/* Cloudflare hides email addresses until a script runs. These comments keep the email link working without JavaScript. */}
   <!--email_off-->
   <ul class="flex flex-wrap gap-x-8 text-lg">
     {contactLinks.map(({ label, href, icon }) => (
       <li>
         <a
           href={href}
-          class="flex min-h-11 items-center gap-2.5 underline underline-offset-4 wrap-anywhere hover:decoration-3 focus-visible:outline-current"
+          class="flex min-h-11 items-center gap-2.5 underline underline-offset-4 hover:decoration-3 focus-visible:outline-current"
         >
           <svg
             viewBox={icon.viewBox}

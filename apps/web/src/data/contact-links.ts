@@ -4,12 +4,10 @@ interface ContactLink {
   icon: { viewBox: string; path: string };
 }
 
-const email = "hello@andrewmazariegos.dev";
-
 export const contactLinks: readonly ContactLink[] = [
   {
-    label: email,
-    href: `mailto:${email}`,
+    label: "Email",
+    href: "mailto:hello@andrewmazariegos.dev",
     icon: {
       viewBox: "0 0 24 24",
       path: "M0 3h24v3.2L12 13.7 0 6.2zM0 9.1L12 16.6 24 9.1V21H0z",
