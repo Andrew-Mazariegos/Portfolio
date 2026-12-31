@@ -10,12 +10,19 @@ test("answers a wrong address with a 404 status", async ({ request }) => {
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("explains the problem and links home", async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     await page.goto(wrongAddress);
+  });
+
+  test("explains the problem", async ({ page }) => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Page not found" }),
     ).toBeVisible();
+  });
+
+  test("leads back to the home page", async ({ page }) => {
     await page.getByRole("link", { name: "Go to the home page" }).click();
+
     await expect(page).toHaveURL("/");
   });
 });
