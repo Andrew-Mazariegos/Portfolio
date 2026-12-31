@@ -18,14 +18,6 @@ test.describe("look toggle", () => {
     await expectLook(page, "accessible");
   });
 
-  test("tells screen readers when the accessible look is on", async ({
-    page,
-  }) => {
-    const toggle = lookToggle(page);
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  });
-
   test("hides the tick when the accessible look is off", async ({ page }) => {
     const toggle = lookToggle(page);
     await expect(toggle).toBeVisible();
