@@ -32,6 +32,12 @@ The site opens at `http://localhost:4321`. The tests also need Google Chrome ins
 | `pnpm check`  | Runs the lint, format, link and type checks, then `pnpm test`      |
 | `pnpm format` | Formats every file                                                 |
 
+## Accessibility
+
+The site aims to meet [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA. That applies to both of its looks, expressive and accessible, in light and dark ([why two looks](docs/decisions/0003-two-looks.md)).
+
+`pnpm test` scans all pages with axe in all four combinations. Automated scans can't find every problem, so keyboard use, zoom and screen readers need checking by hand too.
+
 ## Deploys
 
 Merging to `main` builds and deploys the site.
