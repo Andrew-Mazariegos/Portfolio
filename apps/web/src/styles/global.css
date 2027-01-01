@@ -11,6 +11,24 @@
 /* Styles for the expressive look only, such as expressive:border-3. */
 @custom-variant expressive (&:where(:root:not([data-look="accessible"]) *));
 
+/*
+ * Styles for when the page links fit on one row, which takes more room in the
+ * accessible look. Below this, they fold into the Menu button.
+ */
+@custom-variant wide-header {
+  &:where(:root:not([data-look="accessible"]) *) {
+    @media (width >= 67.5rem) {
+      @slot;
+    }
+  }
+
+  &:where([data-look="accessible"] *) {
+    @media (width >= 75.5rem) {
+      @slot;
+    }
+  }
+}
+
 /* Styles for the dark theme, whether the visitor or their system chose it. */
 @custom-variant dark {
   &:where([data-theme="dark"] *) {

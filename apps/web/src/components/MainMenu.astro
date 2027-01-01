@@ -2,14 +2,17 @@
 import { pages } from "@/data/pages";
 ---
 
-{/* On phones, `contents` lets the button sit beside the name and the links go below. */}
-<nav aria-label="Main" class="max-sm:contents sm:flex-1 sm:basis-70">
+{/* When folded, `contents` lets the button sit beside the name and the links go below. */}
+<nav
+  aria-label="Main"
+  class="contents wide-header:block wide-header:flex-1 wide-header:basis-70"
+>
   <button
     type="button"
     id="menu-button"
     aria-controls="main-menu"
     aria-expanded="false"
-    class="peer group button-labeled sm:hidden noscript:hidden"
+    class="peer group button-labeled wide-header:hidden noscript:hidden"
   >
     <svg
       viewBox="0 0 24 24"
@@ -33,13 +36,13 @@ import { pages } from "@/data/pages";
 
   <ul
     id="main-menu"
-    class="flex flex-wrap gap-x-6 gap-y-1 max-sm:hidden max-sm:w-full max-sm:flex-col max-sm:gap-0 max-sm:divide-y max-sm:peer-aria-expanded:flex noscript:flex"
+    class="hidden w-full flex-col divide-y peer-aria-expanded:flex noscript:flex sm:order-last sm:flex-row sm:flex-wrap sm:gap-x-8 sm:divide-y-0 sm:border-t-2 sm:border-foreground/35 sm:pt-2 wide-header:flex wide-header:gap-x-6 wide-header:border-t-0 wide-header:pt-0"
   >
     {pages.map(({ label, href }) => (
       <li>
         <a
           href={href}
-          class="font-heading flex min-h-11 items-center text-xl max-sm:min-h-14 font-extrabold underline-offset-4 hover:underline accessible:text-lg accessible:font-bold accessible:underline accessible:hover:decoration-3"
+          class="font-heading flex min-h-14 items-center text-xl wide-header:min-h-11 font-extrabold underline-offset-4 hover:underline accessible:text-lg accessible:font-bold accessible:underline accessible:hover:decoration-3"
         >
           {label}
         </a>
