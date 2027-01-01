@@ -46,27 +46,30 @@ import { pages } from "@/data/pages";
 </nav>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>("#menu-button");
-  const menu = document.querySelector<HTMLElement>("#main-menu");
+  function setUpMenu() {
+    const button = document.querySelector<HTMLButtonElement>("#menu-button");
+    const menu = document.querySelector<HTMLElement>("#main-menu");
+    if (!button || !menu) return;
 
-  function isOpen() {
-    return button?.getAttribute("aria-expanded") === "true";
+    const isOpen = () => button.getAttribute("aria-expanded") === "true";
+
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    const closeOnEscape = ({ key }: KeyboardEvent) => {
+      if (key === "Escape" && isOpen()) {
+        setOpen(false);
+        button.focus();
+      }
+    };
+
+    button.addEventListener("click", () => {
+      setOpen(!isOpen());
+    });
+    button.addEventListener("keydown", closeOnEscape);
+    menu.addEventListener("keydown", closeOnEscape);
   }
 
-  function setOpen(open: boolean) {
-    button?.setAttribute("aria-expanded", String(open));
-  }
-
-  function closeOnEscape({ key }: KeyboardEvent) {
-    if (key === "Escape" && isOpen()) {
-      setOpen(false);
-      button?.focus();
-    }
-  }
-
-  button?.addEventListener("click", () => {
-    setOpen(!isOpen());
-  });
-  button?.addEventListener("keydown", closeOnEscape);
-  menu?.addEventListener("keydown", closeOnEscape);
+  setUpMenu();
 </script>
