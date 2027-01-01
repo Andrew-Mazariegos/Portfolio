@@ -45,4 +45,22 @@ for (const look of looks) {
 
     await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
   });
+
+  test(`keeps its height while fonts load in the ${look} look`, async ({
+    page,
+  }) => {
+    const header = page.getByRole("banner");
+    await saveLook(page, look);
+    await page.setViewportSize({ width: narrowestRow[look], height: 600 });
+
+    await page.route("**/*.woff2", (route) => route.abort());
+    await page.goto("/");
+    const heightBefore = (await header.boundingBox())?.height;
+
+    await page.unroute("**/*.woff2");
+    await page.reload();
+    await page.evaluate(() => document.fonts.ready);
+
+    await expect(header).toHaveCSS("height", `${heightBefore}px`);
+  });
 }
