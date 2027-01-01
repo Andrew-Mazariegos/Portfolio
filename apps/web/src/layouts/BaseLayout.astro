@@ -1,4 +1,5 @@
 ---
+import textFont from "@fontsource/barlow/files/barlow-latin-400-normal.woff2?url";
 import headingFont from "@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url";
 import type { ComponentProps } from "astro/types";
 import Footer from "@/components/Footer.astro";
@@ -15,14 +16,10 @@ type Props = ComponentProps<typeof PageMetadata>;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <PageMetadata {...Astro.props} />
-    {/* Starts loading the heading font early, because its backup looks very different. */}
-    <link
-      rel="preload"
-      href={headingFont}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    {/* Starts loading the expressive look's main fonts early, so their backups rarely show. */}
+    {[headingFont, textFont].map((font) => (
+      <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    ))}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline src="/theme.js"></script>
   </head>
