@@ -76,5 +76,7 @@ function mainMenu(page: Page) {
 }
 
 function menuButton(page: Page) {
-  return page.getByRole("button", { name: "Menu" });
+  return page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("button", { name: "Menu" });
 }

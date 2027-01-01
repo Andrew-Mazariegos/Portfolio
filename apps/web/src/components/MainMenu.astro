@@ -2,36 +2,39 @@
 import { pages } from "@/data/pages";
 ---
 
-<button
-  type="button"
-  id="menu-button"
-  aria-controls="main-menu"
-  aria-expanded="false"
-  class="peer group button-labeled sm:hidden noscript:hidden"
->
-  <svg
-    viewBox="0 0 24 24"
-    class="size-5"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="3"
-    aria-hidden="true"
+{/* On phones, `contents` lets the button sit beside the name and the links go below. */}
+<nav aria-label="Main" class="max-sm:contents sm:flex-1 sm:basis-70">
+  <button
+    type="button"
+    id="menu-button"
+    aria-controls="main-menu"
+    aria-expanded="false"
+    class="peer group button-labeled sm:hidden noscript:hidden"
   >
-    <path d="M3 6h18M3 12h18M3 18h18" class="group-aria-expanded:hidden"></path>
-    <path
-      d="m5 5 14 14M19 5 5 19"
-      class="hidden group-aria-expanded:block"
-    ></path>
-  </svg>
-  Menu
-</button>
+    <svg
+      viewBox="0 0 24 24"
+      class="size-5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 6h18M3 12h18M3 18h18"
+        class="group-aria-expanded:hidden"
+      ></path>
+      <path
+        d="m5 5 14 14M19 5 5 19"
+        class="hidden group-aria-expanded:block"
+      ></path>
+    </svg>
+    Menu
+  </button>
 
-<nav
-  id="main-menu"
-  aria-label="Main"
-  class="flex-1 basis-full max-sm:hidden max-sm:peer-aria-expanded:block sm:basis-70 noscript:block"
->
-  <ul class="flex flex-wrap gap-x-6 gap-y-1 max-sm:flex-col max-sm:gap-0 max-sm:divide-y">
+  <ul
+    id="main-menu"
+    class="flex flex-wrap gap-x-6 gap-y-1 max-sm:hidden max-sm:w-full max-sm:flex-col max-sm:gap-0 max-sm:divide-y max-sm:peer-aria-expanded:flex noscript:flex"
+  >
     {pages.map(({ label, href }) => (
       <li>
         <a
@@ -48,8 +51,9 @@ import { pages } from "@/data/pages";
 <script>
   function setUpMenu() {
     const button = document.querySelector<HTMLButtonElement>("#menu-button");
-    const menu = document.querySelector<HTMLElement>("#main-menu");
-    if (!button || !menu) return;
+    const nav = button?.closest("nav");
+
+    if (!button || !nav) return;
 
     const isOpen = () => button.getAttribute("aria-expanded") === "true";
 
@@ -57,18 +61,15 @@ import { pages } from "@/data/pages";
       button.setAttribute("aria-expanded", String(open));
     };
 
-    const closeOnEscape = ({ key }: KeyboardEvent) => {
+    button.addEventListener("click", () => {
+      setOpen(!isOpen());
+    });
+    nav.addEventListener("keydown", ({ key }) => {
       if (key === "Escape" && isOpen()) {
         setOpen(false);
         button.focus();
       }
-    };
-
-    button.addEventListener("click", () => {
-      setOpen(!isOpen());
     });
-    button.addEventListener("keydown", closeOnEscape);
-    menu.addEventListener("keydown", closeOnEscape);
   }
 
   setUpMenu();
