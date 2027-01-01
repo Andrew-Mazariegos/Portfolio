@@ -4,7 +4,7 @@ interface ContactLink {
   icon: { black: string; white: string };
 }
 
-// The GitHub and LinkedIn icons are the companies' own files, unchanged.
+// The GitHub and LinkedIn icons are the companies' own files. LinkedIn's is only made smaller.
 export const contactLinks: readonly ContactLink[] = [
   {
     label: "Email",
