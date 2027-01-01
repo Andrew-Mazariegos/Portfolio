@@ -1,20 +1,9 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { pages } from "@/data/pages";
-import { phoneSize } from "./helpers";
+import { looks, themes } from "@/data/appearance";
+import { saveLook } from "./helpers";
 
-for (const { label, href } of pages) {
-  test(`links to ${label} on a wide screen`, async ({ page }) => {
-    await page.goto("/");
-
-    await expect(
-      mainMenu(page).getByRole("link", { name: label, exact: true }),
-    ).toHaveAttribute("href", href);
-  });
-}
-
-test.describe("on a phone", () => {
-  test.use({ viewport: phoneSize });
-
+test.describe("menu button", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });
@@ -58,6 +47,26 @@ test.describe("on a phone", () => {
       await expect(page.locator("#menu-button")).toBeHidden();
     });
   });
+});
+
+test.describe("accessibility of the open menu", () => {
+  for (const look of looks) {
+    for (const colorScheme of themes) {
+      test(`has no violations in the ${look} look in ${colorScheme} mode`, async ({
+        page,
+      }) => {
+        await page.emulateMedia({ colorScheme });
+        await saveLook(page, look);
+        await page.goto("/");
+        await menuButton(page).click();
+        await expect(mainMenu(page)).toBeVisible();
+
+        const { violations } = await new AxeBuilder({ page }).analyze();
+
+        expect(violations).toEqual([]);
+      });
+    }
+  }
 });
 
 // HELPERS

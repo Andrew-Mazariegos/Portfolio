@@ -11,15 +11,20 @@ export default defineConfig({
   // Uses the installed Chrome instead of downloading a browser.
   use: { baseURL: url, channel: "chrome" },
   projects: [
-    { name: "desktop", use: devices["Desktop Chrome"] },
+    {
+      name: "desktop",
+      use: devices["Desktop Chrome"],
+      // The menu button only shows on phones.
+      testIgnore: "menu.spec.ts",
+    },
     {
       name: "phone",
       use: devices["Pixel 7"],
-      // These check the same thing at any screen size, or set their own.
+      // These check the same thing at any screen size, or need a wide one.
       testIgnore: [
+        "header.spec.ts",
         "link-preview.spec.ts",
         "look.spec.ts",
-        "menu.spec.ts",
         "security.spec.ts",
         "sitemap.spec.ts",
         "theme.spec.ts",
