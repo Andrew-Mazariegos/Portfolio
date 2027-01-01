@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { type Look, looks } from "@/data/appearance";
 import { pages } from "@/data/pages";
-import { saveLook } from "./helpers";
+import { saveLook } from "../helpers";
 
 /** The narrowest screens that show the links, from `wide-header` in global.css. */
 const narrowestRow: Record<Look, number> = {
