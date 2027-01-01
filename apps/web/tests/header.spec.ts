@@ -1,7 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { looks } from "@/data/appearance";
+import { type Look, looks } from "@/data/appearance";
 import { pages } from "@/data/pages";
 import { saveLook } from "./helpers";
+
+/** The narrowest screens that show the links, from `wide-header` in global.css. */
+const narrowestRow: Record<Look, number> = {
+  expressive: 1080,
+  accessible: 1208,
+};
 
 for (const { label, href } of pages) {
   test(`links to ${label}`, async ({ page }) => {
@@ -16,24 +22,27 @@ for (const { label, href } of pages) {
 }
 
 for (const look of looks) {
-  test(`folds the links before they wrap in the ${look} look`, async ({
+  test(`fits the links on one row in the ${look} look`, async ({ page }) => {
+    await saveLook(page, look);
+    await page.setViewportSize({ width: narrowestRow[look], height: 600 });
+
+    await page.goto("/");
+
+    const links = page.locator("#main-menu").getByRole("link");
+    await expect(links).toHaveCount(pages.length);
+    const first = await links.first().boundingBox();
+    const last = await links.last().boundingBox();
+    expect(last?.y).toBe(first?.y);
+  });
+
+  test(`folds the links when they stop fitting in the ${look} look`, async ({
     page,
   }) => {
     await saveLook(page, look);
+    await page.setViewportSize({ width: narrowestRow[look] - 1, height: 600 });
+
     await page.goto("/");
 
-    // Covers the width where each look folds.
-    for (let width = 1040; width <= 1240; width += 8) {
-      await page.setViewportSize({ width, height: 600 });
-
-      const tops = await page
-        .locator("#main-menu li")
-        .evaluateAll((links) =>
-          links.map((link) => link.getBoundingClientRect().top),
-        );
-
-      // Folded links all report 0, so they count as one row too.
-      expect(new Set(tops).size, `rows at ${width}px`).toBe(1);
-    }
+    await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
   });
 }
