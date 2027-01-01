@@ -111,6 +111,11 @@
   }
 }
 
+/* An outlined button with an icon and a label. */
+@utility button-labeled {
+  @apply inline-flex min-h-11 button-outlined items-center gap-2 px-3 leading-tight font-bold underline-offset-4 hover:underline;
+}
+
 /* Follows the system setting until the visitor picks a theme. */
 :root {
   color-scheme: light dark;
