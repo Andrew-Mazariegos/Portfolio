@@ -5,3 +5,8 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
   Permissions-Policy: camera=(), geolocation=(), microphone=()
   X-Content-Type-Options: nosniff
+
+# Browsers keep these for a year without checking for changes. That's safe because the
+# file names change when the contents do.
+/_astro/*
+  Cache-Control: public, max-age=31556952, immutable
