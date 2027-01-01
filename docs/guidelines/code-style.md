@@ -60,3 +60,9 @@ Arrange, act, assert: set up the page, do one thing, then check the result.
 - Skip a part the test doesn't need.
 - Check what should be true, not what shouldn't, where possible.
 - Keep conditions out of tests. The nesting limit doesn't count `describe` blocks or loops that repeat a test, such as one for each look.
+
+Run each test only where it can fail. Its folder in `apps/web/tests` decides that:
+
+- **`run-once/`:** the screen size makes no difference, such as security headers or saving a choice.
+- **`desktop/` or `phone/`:** what it checks only exists at that size, such as the Menu button on phones.
+- **`tests/` itself:** it could pass at one size and fail at the other, such as a check for sideways scrolling.

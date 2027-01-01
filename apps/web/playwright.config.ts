@@ -10,25 +10,19 @@ export default defineConfig({
   reporter: "list",
   // Uses the installed Chrome instead of downloading a browser.
   use: { baseURL: url, channel: "chrome" },
+  // Tests run at both sizes, unless they are in one of these folders:
+  // - run-once: the screen size makes no difference, so desktop runs them.
+  // - desktop and phone: what they check only exists at that size.
   projects: [
     {
       name: "desktop",
       use: devices["Desktop Chrome"],
-      // The menu button only shows on phones.
-      testIgnore: "menu.spec.ts",
+      testIgnore: "**/tests/phone/**",
     },
     {
       name: "phone",
       use: devices["Pixel 7"],
-      // These check the same thing at any screen size, or need a wide one.
-      testIgnore: [
-        "header.spec.ts",
-        "link-preview.spec.ts",
-        "look.spec.ts",
-        "security.spec.ts",
-        "sitemap.spec.ts",
-        "theme.spec.ts",
-      ],
+      testIgnore: ["**/tests/run-once/**", "**/tests/desktop/**"],
     },
   ],
   webServer: {

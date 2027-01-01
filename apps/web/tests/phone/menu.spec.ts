@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { looks, themes } from "@/data/appearance";
-import { saveLook } from "./helpers";
+import { saveLook } from "../helpers";
 
 test.describe("menu button", () => {
   test.beforeEach(async ({ page }) => {
