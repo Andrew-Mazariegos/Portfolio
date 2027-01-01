@@ -2,13 +2,47 @@
 import { pages } from "@/data/pages";
 ---
 
-<nav aria-label="Main" class="flex-1 basis-70">
-  <ul class="flex flex-wrap gap-x-6 gap-y-1">
+{/* When folded, `contents` lets the button sit beside the name and the links go below. */}
+<nav
+  aria-label="Main"
+  class="contents wide-header:block wide-header:flex-1 wide-header:basis-70"
+>
+  <button
+    type="button"
+    id="menu-button"
+    aria-controls="main-menu"
+    aria-expanded="false"
+    class="peer group button-labeled wide-header:hidden noscript:hidden"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 6h18M3 12h18M3 18h18"
+        class="group-aria-expanded:hidden"
+      ></path>
+      <path
+        d="m5 5 14 14M19 5 5 19"
+        class="hidden group-aria-expanded:block"
+      ></path>
+    </svg>
+    Menu
+  </button>
+
+  <ul
+    id="main-menu"
+    class="hidden w-full flex-col divide-y peer-aria-expanded:flex noscript:flex sm:order-last sm:flex-row sm:flex-wrap sm:gap-x-8 sm:divide-y-0 sm:border-t-2 sm:border-foreground/35 sm:pt-2 wide-header:flex wide-header:gap-x-6 wide-header:border-t-0 wide-header:pt-0"
+  >
     {pages.map(({ label, href }) => (
       <li>
         <a
           href={href}
-          class="font-heading inline-flex min-h-11 items-center text-xl font-extrabold underline-offset-4 hover:underline accessible:text-lg accessible:font-bold accessible:underline accessible:hover:decoration-3"
+          class="font-heading flex min-h-14 items-center text-xl wide-header:min-h-11 font-extrabold underline-offset-4 hover:underline accessible:text-lg accessible:font-bold accessible:underline accessible:hover:decoration-3"
         >
           {label}
         </a>
@@ -16,3 +50,30 @@ import { pages } from "@/data/pages";
     ))}
   </ul>
 </nav>
+
+<script>
+  function setUpMenu() {
+    const button = document.querySelector<HTMLButtonElement>("#menu-button");
+    const nav = button?.closest("nav");
+
+    if (!button || !nav) return;
+
+    const isOpen = () => button.getAttribute("aria-expanded") === "true";
+
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    button.addEventListener("click", () => {
+      setOpen(!isOpen());
+    });
+    nav.addEventListener("keydown", ({ key }) => {
+      if (key === "Escape" && isOpen()) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+
+  setUpMenu();
+</script>
