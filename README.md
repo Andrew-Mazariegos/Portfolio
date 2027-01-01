@@ -38,6 +38,16 @@ The site aims to meet [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA. Tha
 
 `pnpm test` scans all pages with axe in all four combinations. Automated scans can't find every problem, so keyboard use, zoom and screen readers need checking by hand too.
 
+## Screen sizes
+
+The site is responsive, from phones 320 px wide to large desktop screens. In both looks:
+
+- Pages fit the screen without sideways scrolling, even with text at 200%.
+- Links and buttons are at least 44 px tall and wide.
+- Nothing depends on hovering, because touch screens can't.
+
+`pnpm test` runs at desktop and phone sizes and fails if a page scrolls sideways. Check 320 px, tablet sizes and 200% text by hand.
+
 ## Deploys
 
 Merging to `main` builds and deploys the site.
