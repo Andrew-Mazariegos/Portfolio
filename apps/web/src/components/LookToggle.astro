@@ -33,6 +33,14 @@
     return root.dataset["look"] === "accessible";
   }
 
+  function loadAccessibleFonts() {
+    for (const weight of [400, 700]) {
+      document.fonts.load(`${weight} 1em "Atkinson Hyperlegible"`).catch(() => {
+        // The look still works with its backup font.
+      });
+    }
+  }
+
   function showState() {
     toggle?.setAttribute("aria-pressed", String(isAccessible()));
   }
@@ -47,5 +55,8 @@
       showState();
       saveChoice("look", look);
     });
+
+    // Waits for the page to load first, so this never slows it down.
+    window.addEventListener("load", loadAccessibleFonts);
   }
 </script>
