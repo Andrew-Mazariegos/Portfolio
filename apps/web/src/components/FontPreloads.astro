@@ -1,0 +1,12 @@
+---
+import textFont from "@fontsource/barlow/files/barlow-latin-400-normal.woff2?url";
+import boldTextFont from "@fontsource/barlow/files/barlow-latin-700-normal.woff2?url";
+import headingFont from "@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url";
+
+const fonts = [headingFont, textFont, boldTextFont];
+---
+
+{/* Starts loading the expressive look's fonts early, so their backups rarely show. */}
+{fonts.map((font) => (
+  <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+))}
